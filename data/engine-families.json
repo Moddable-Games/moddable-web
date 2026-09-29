@@ -1,0 +1,185 @@
+{
+  "generated": "2026-09-28",
+  "families": [
+    {
+      "slug": "chess",
+      "title": "Chess",
+      "tagline": "Every chess variant, one engine",
+      "variants": 149
+    },
+    {
+      "slug": "shogi",
+      "title": "Shogi",
+      "tagline": "Japan's classic strategy game where captured pieces change sides",
+      "variants": 24
+    },
+    {
+      "slug": "draughts",
+      "title": "Draughts",
+      "tagline": "The world's oldest family of capture games",
+      "variants": 20
+    },
+    {
+      "slug": "standard-52",
+      "title": "Standard 52-Card Deck",
+      "tagline": "Every game a standard deck of cards can play",
+      "variants": 20
+    },
+    {
+      "slug": "go",
+      "title": "Go",
+      "tagline": "Four thousand years of emergent complexity from one rule",
+      "variants": 12
+    },
+    {
+      "slug": "xiangqi",
+      "title": "Xiangqi",
+      "tagline": "Ancient Chinese chess: cannon fire, palace tactics, and the river divide",
+      "variants": 9
+    },
+    {
+      "slug": "backgammon",
+      "title": "Backgammon",
+      "tagline": "Five thousand years of race, risk, and probability",
+      "variants": 8
+    },
+    {
+      "slug": "hex",
+      "title": "Hex",
+      "tagline": "Connect your two edges across a diamond of hexagons",
+      "variants": 8
+    },
+    {
+      "slug": "mancala",
+      "title": "Mancala",
+      "tagline": "The world's most-played family of count-and-capture games",
+      "variants": 8
+    },
+    {
+      "slug": "morris",
+      "title": "Nine Men's Morris",
+      "tagline": "The ancient mill game, played on stone, cloth, and wood across five continents",
+      "variants": 7
+    },
+    {
+      "slug": "mahjong",
+      "title": "Mahjong",
+      "tagline": "A tile-matching game of skill, strategy, and fortune",
+      "variants": 5
+    },
+    {
+      "slug": "standard-dice",
+      "title": "Standard Dice",
+      "tagline": "Games built on standard six-sided dice",
+      "variants": 5
+    },
+    {
+      "slug": "stern-halma",
+      "title": "Stern-Halma",
+      "tagline": "Race across the star board to claim the opposite point",
+      "variants": 5
+    },
+    {
+      "slug": "double-six-dominoes",
+      "title": "Double-Six Dominoes",
+      "tagline": "Match the pips, build the chain, score the ends",
+      "variants": 4
+    },
+    {
+      "slug": "flower-48",
+      "title": "Flower 48",
+      "tagline": "Japanese flower cards: 12 monthly suits, 48 cards",
+      "variants": 4
+    },
+    {
+      "slug": "tafl",
+      "title": "Tafl",
+      "tagline": "King against the horde: asymmetric Norse strategy games of the Viking Age",
+      "variants": 4
+    },
+    {
+      "slug": "pachisi",
+      "title": "Pachisi",
+      "tagline": "The ancient Indian race game behind Ludo, Sorry!, and Trouble",
+      "variants": 3
+    },
+    {
+      "slug": "reversi",
+      "title": "Reversi",
+      "tagline": "Flip your opponent's discs to claim the board",
+      "variants": 3
+    },
+    {
+      "slug": "asalto",
+      "title": "Asalto",
+      "tagline": "Officers defend a fortress against a siege of soldiers",
+      "variants": 2
+    },
+    {
+      "slug": "bavarian-32",
+      "title": "Bavarian 32-Card Games",
+      "tagline": "Trick-taking games for the 32-card Skat deck",
+      "variants": 2
+    },
+    {
+      "slug": "halma",
+      "title": "Halma",
+      "tagline": "Race your pieces across the board before your opponent",
+      "variants": 2
+    },
+    {
+      "slug": "agon",
+      "title": "Agon",
+      "tagline": "Guide your Queen to the centre of a 91-hex board",
+      "variants": 1
+    },
+    {
+      "slug": "chaupar",
+      "title": "Chaupar",
+      "tagline": "The ancient Indian game of the Mahabharata: three long dice, super-pieces and split throws",
+      "variants": 1
+    },
+    {
+      "slug": "dou-shou-qi",
+      "title": "Dou Shou Qi (斗兽棋 / Jungle)",
+      "tagline": "Animals battle across rivers and traps to reach the enemy den",
+      "variants": 1
+    },
+    {
+      "slug": "fanorona",
+      "title": "Fanorona",
+      "tagline": "The national game of Madagascar: capture by approach and withdrawal",
+      "variants": 1
+    },
+    {
+      "slug": "nyout",
+      "title": "Nyout (유놓이 / Yut Nori)",
+      "tagline": "Korean stick-throwing race across a circular track",
+      "variants": 1
+    },
+    {
+      "slug": "royal-ur",
+      "title": "Royal Game of Ur",
+      "tagline": "The oldest known board game: reconstructed from 4,500-year-old clay tablets",
+      "variants": 1
+    },
+    {
+      "slug": "senet",
+      "title": "Senet",
+      "tagline": "Ancient Egyptian race game (c. 3500 BCE), reconstructed from archaeological evidence",
+      "variants": 1
+    },
+    {
+      "slug": "surakarta",
+      "title": "Surakarta",
+      "tagline": "The loop-capture game of Java: capture through the corner arcs",
+      "variants": 1
+    },
+    {
+      "slug": "landlords-game",
+      "title": "The Landlord's Game",
+      "tagline": "Elizabeth Magie's 1904 economic satire — five variants spanning the game's full history from patent to Prosperity",
+      "variants": 1
+    }
+  ]
+}

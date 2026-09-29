@@ -7,7 +7,7 @@
       "items": [
         {
           "title": "The Engine",
-          "body": "{{counts.engine_variants}} playable variants across {{counts.engine_families}} game families. Pure ES modules, zero dependencies. Chess, Draughts, Go, Shogi, Xiangqi, Reversi — plus {{counts.engine_pieces}} piece sets and {{counts.engine_tiles}} hex tiles.",
+          "body": "{{counts.engine_variants}} playable variants across {{counts.engine_families}} game families. Pure ES modules, zero dependencies. Chess, Go, Shogi, Backgammon, Mahjong, Mancala, card games, and more, plus {{counts.engine_pieces}} piece sets and {{counts.engine_tiles}} hex tiles.",
           "href": "/developers/engine/",
           "stat": "{{counts.engine_variants}} variants",
           "accent": "blue"

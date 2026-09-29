@@ -167,6 +167,15 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-09-29
+- Engine page lists every playable family from the engine's own stats, named and described from the rules catalogue, each linking to its showcase page on engine.moddable.games; cached in `data/engine-families.json` for offline builds
+- Engine architecture cards corrected: eight topologies, MCTS alongside minimax, no stale package count; CTA links to the SDK capabilities table
+- Fixed empty "passing tests" stat and "+ tests" card title on the engine page, and a raw `{{counts.ai_tools}}` placeholder on the homepage
+- Tools "namespaces" count now derives from the tools namespace list, since the tools `families` figure now means engine game families
+- Build warns when a data file references a `{{counts.X}}` key that counts.json lacks
+- Hexmaps engine card links to the engine's hex maps docs rather than the Hex connection game
+- Developers, API and search copy no longer name only the original six families
+
 #### 2026-08-19
 - Removed `dist/` prefix from all rules.moddable.games URLs in news articles, home.json, and search widget
 - Fixed stale `moddable-chess` slug → `chess` in rules links

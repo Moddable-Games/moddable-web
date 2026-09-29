@@ -39,20 +39,23 @@ def get_version():
 
 # ─── Counts Substitution ──────────────────────────────────────────────────
 
+def fetch_json(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={
+        'Accept': 'application/json',
+        'User-Agent': 'moddable-web-ssg/1.0',
+    })
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode())
+
 UNIVERSAL_STATS_URL = 'https://tools.moddable.games/api/stats'
 BOT_COMMANDS_URL = 'https://tools.moddable.games/api/bot-commands'
 
 def refresh_counts():
     """Fetch universal stats from tools API and update counts.json."""
-    import urllib.request
     counts_path = os.path.join(DATA_DIR, 'counts.json')
     try:
-        req = urllib.request.Request(UNIVERSAL_STATS_URL, headers={
-            'Accept': 'application/json',
-            'User-Agent': 'moddable-web-ssg/1.0',
-        })
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            universal = json.loads(resp.read().decode())
+        universal = fetch_json(UNIVERSAL_STATS_URL)
     except Exception as e:
         print(f'  Stats fetch skipped ({e}) — using existing counts.json')
         return
@@ -79,6 +82,7 @@ def refresh_counts():
         'engine_boards': engine.get('boards'),
         'engine_board_families': engine.get('boardFamilies'),
         'engine_tiles': engine.get('tiles'),
+        'engine_tests': engine.get('testsPassing'),
         'chess_puzzles': engine.get('puzzles'),
         'chess_variants': engine.get('playableByFamily', {}).get('chess'),
         'games_count': rules_games.get('total'),
@@ -88,7 +92,7 @@ def refresh_counts():
         'oracle_tables': rules_data.get('oracleTables'),
         'entities': rules_data.get('entities'),
         'tool_count': tools.get('tools'),
-        'tool_families': tools.get('families'),
+        'tool_namespaces': len(namespaces) or None,
         'tools_chess': namespaces.get('chess'),
         'tools_play': namespaces.get('play'),
         'tools_hex': namespaces.get('hex'),
@@ -142,14 +146,8 @@ BOT_GROUP_ACCENTS = {
 
 def fetch_bot_commands():
     """Fetch bot commands from tools API and transform to template format."""
-    import urllib.request
     try:
-        req = urllib.request.Request(BOT_COMMANDS_URL, headers={
-            'Accept': 'application/json',
-            'User-Agent': 'moddable-web-ssg/1.0',
-        })
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode())
+        data = fetch_json(BOT_COMMANDS_URL)
     except Exception as e:
         print(f'  Bot commands fetch skipped ({e}) — using existing data')
         return None
@@ -180,6 +178,76 @@ def fetch_bot_commands():
 
     print(f'  Fetched {len(commands)} bot commands across {len(result)} groups')
     return result
+
+
+ENGINE_STATS_URL = 'https://engine.moddable.games/api/stats.json'
+RULES_CATALOGUE_URL = 'https://rules.moddable.games/api/catalogue.json'
+ENGINE_FAMILY_URL = 'https://engine.moddable.games/families/{slug}/'
+
+def refresh_engine_families():
+    """Cache the engine's playable families, named from the rules catalogue.
+
+    The engine says which families are playable and how many variants each
+    has; the rules catalogue gives each family its title and tagline (the same
+    source the engine's own family pages are built from). The merged list is
+    written to data/engine-families.json so offline builds still render it.
+    """
+    cache_path = os.path.join(DATA_DIR, 'engine-families.json')
+    try:
+        stats = fetch_json(ENGINE_STATS_URL)
+        catalogue = fetch_json(RULES_CATALOGUE_URL)
+    except Exception as e:
+        print(f'  Engine families fetch skipped ({e}) — using existing engine-families.json')
+        return
+
+    by_family = stats.get('playableByFamily', {})
+    rulebooks = {g['slug']: g for g in catalogue.get('games', []) if g.get('slug')}
+    if not by_family:
+        print('  Engine families fetch returned no data — using existing engine-families.json')
+        return
+
+    families = []
+    for slug, variants in by_family.items():
+        rulebook = rulebooks.get(slug)
+        if not rulebook:
+            print(f'  WARNING: engine family "{slug}" has no rulebook in the catalogue')
+        families.append({
+            'slug': slug,
+            'title': rulebook.get('title', slug) if rulebook else slug,
+            'tagline': rulebook.get('tagline', '') if rulebook else '',
+            'variants': variants,
+        })
+    families.sort(key=lambda f: (-f['variants'], f['title'].lower()))
+
+    cache = {'generated': stats.get('generated', ''), 'families': families}
+    existing = load_json(cache_path) if os.path.exists(cache_path) else None
+    if existing != cache:
+        write_file(cache_path, json.dumps(cache, indent=2, ensure_ascii=False) + '\n')
+        print(f'  Refreshed engine-families.json ({len(families)} families)')
+    else:
+        print('  Engine families already up to date')
+
+
+def engine_family_cards(section, families):
+    """Turn cached engine families into destination cards for a section.
+
+    Labels and the accent rotation come from the section's own data.
+    """
+    accents = section.get('accents') or ['blue']
+    stat_one = section.get('stat_label_one', '')
+    stat_many = section.get('stat_label', '')
+    cards = []
+    for i, family in enumerate(families):
+        count = family['variants']
+        cards.append({
+            'title': family['title'],
+            'body': family['tagline'],
+            'href': ENGINE_FAMILY_URL.format(slug=family['slug']),
+            'stat': f'{count} {stat_one if count == 1 else stat_many}',
+            'accent': accents[i % len(accents)],
+            'external': True,
+        })
+    return cards
 
 
 def substitute_counts(obj, counts):
@@ -547,6 +615,9 @@ def load_all_data():
             key = f[:-5]
             raw = load_json(os.path.join(DATA_DIR, f))
             data[key] = substitute_counts(raw, counts) if key != 'counts' else raw
+            if key != 'counts':
+                for missing in sorted(set(re.findall(r'\{\{counts\.(\w+)\}\}', json.dumps(data[key])))):
+                    print(f'  WARNING: data/{f} uses {{{{counts.{missing}}}}} but counts.json has no "{missing}"')
     return data
 
 def bundle_css(page_id, css_files):
@@ -625,6 +696,7 @@ def build_site():
         print(f'  Base path: {base}')
 
     refresh_counts()
+    refresh_engine_families()
 
     def build(template_name, context, output_path):
         build_page(template_name, context, output_path, base)
@@ -637,6 +709,11 @@ def build_site():
             if section.get('type') == 'house':
                 section['groups'] = bot_groups
                 break
+
+    engine_families = data.get('engine-families', {}).get('families', [])
+    for section in data.get('engine', {}).get('sections', []):
+        if section.get('source') == 'engine-families':
+            section['items'] = engine_family_cards(section, engine_families)
 
     nav_raw = data.get('nav', {})
     nav_raw = mark_footer_external(nav_raw)
@@ -1254,7 +1331,9 @@ def generate_search_index(mods, games, tools_pages, details_raw, news_items):
         slug = game.get('slug', '')
         entries.append({'type': 'game', 'title': game.get('title', ''), 'desc': game.get('tagline', game.get('body', '')), 'href': f'/games/{slug}/'})
 
-    entries.append({'type': 'engine', 'title': 'Moddable Engine', 'desc': 'Play engine: chess, draughts, go, shogi, xiangqi, reversi', 'href': '/developers/engine/'})
+    engine_meta = load_json(os.path.join(DATA_DIR, 'meta.json')).get('engine', {})
+    engine_desc = substitute_counts(engine_meta.get('description', ''), load_counts())
+    entries.append({'type': 'engine', 'title': 'Moddable Engine', 'desc': engine_desc, 'href': '/developers/engine/'})
 
     for tool_key, tool_data in tools_pages.items():
         slug = tool_data.get('slug', tool_key)

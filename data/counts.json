@@ -1,16 +1,15 @@
 {
-  "engine_variants": "176",
-  "engine_families": "6",
-  "engine_pieces": "115",
-  "engine_boards": "333",
-  "engine_board_families": "33",
-  "engine_tiles": "8",
-  "chess_variants": "134",
-  "chess_puzzles": "1728",
+  "engine_variants": "313",
+  "engine_families": "30",
+  "engine_pieces": "125",
+  "engine_boards": "335",
+  "engine_board_families": "34",
+  "engine_tiles": "11",
+  "chess_variants": "149",
+  "chess_puzzles": "1849",
   "chess_ai_levels": "5",
   "chess_consumers": "3",
   "tool_count": "89",
-  "tool_families": "6",
   "tools_chess": "11",
   "tools_play": "13",
   "tools_hex": "6",
@@ -31,5 +30,7 @@
   "nukes_tiles": "44",
   "nukes_tokens": "75",
   "page_count": "52",
-  "news_count": "14"
+  "news_count": "14",
+  "tool_namespaces": "8",
+  "engine_tests": "6881"
 }

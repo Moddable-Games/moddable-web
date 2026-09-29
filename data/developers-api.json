@@ -6,7 +6,7 @@
       "type": "stats",
       "items": [
         { "number": "{{counts.tool_count}}", "label": "tools" },
-        { "number": "{{counts.tool_families}}", "label": "namespaces" },
+        { "number": "{{counts.tool_namespaces}}", "label": "namespaces" },
         { "number": "MCP + REST", "label": "protocols" },
         { "number": "SSE", "label": "streaming" }
       ]
@@ -48,7 +48,7 @@
         },
         {
           "title": "Universal Play",
-          "body": "Start games, make moves, get AI suggestions across chess, draughts, Go, shogi, xiangqi, reversi.",
+          "body": "Start games, make moves, get AI suggestions across all {{counts.engine_families}} engine families: chess, Go, shogi, backgammon, mahjong, card games, and more.",
           "href": "https://tools.moddable.games/#universal-play",
           "stat": "{{counts.tools_play}} tools",
           "accent": "green",

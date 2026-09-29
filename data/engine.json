@@ -15,57 +15,11 @@
     {
       "type": "cards",
       "card_style": "destination",
-      "heading": "Six game families. One unified engine",
-      "items": [
-        {
-          "title": "Chess",
-          "body": "{{counts.chess_variants}} variants from Standard through to Duck Chess, Atomic, and Horde. Five AI difficulty tiers. Opening books.",
-          "href": "https://engine.moddable.games/play/?family=chess",
-          "stat": "{{counts.chess_variants}} variants",
-          "accent": "blue",
-          "external": true
-        },
-        {
-          "title": "Draughts",
-          "body": "International, English, Brazilian, Russian, Turkish, and more. Forced captures, flying kings, configurable boards.",
-          "href": "https://engine.moddable.games/play/?family=draughts",
-          "stat": "13 variants",
-          "accent": "red",
-          "external": true
-        },
-        {
-          "title": "Go",
-          "body": "Standard 9x9, 13x13, and 19x19 boards. Ko detection, territory scoring, handicap stones. Atari and Capture Go.",
-          "href": "https://engine.moddable.games/play/?family=go",
-          "stat": "9 variants",
-          "accent": "green",
-          "external": true
-        },
-        {
-          "title": "Shogi",
-          "body": "Standard Shogi, Mini Shogi, Judkins Shogi, and Tori Shogi. Piece drops, promotion zones, impasse handling.",
-          "href": "https://engine.moddable.games/play/?family=shogi",
-          "stat": "5 variants",
-          "accent": "amber",
-          "external": true
-        },
-        {
-          "title": "Xiangqi",
-          "body": "Chinese Chess with palace and river constraints. Standard, Banqi (blind chess), and Supply Chess.",
-          "href": "https://engine.moddable.games/play/?family=xiangqi",
-          "stat": "3 variants",
-          "accent": "blue",
-          "external": true
-        },
-        {
-          "title": "Reversi",
-          "body": "Standard Reversi, Othello rules, and Anti-Reversi. Automatic flipping, pass detection, endgame scoring.",
-          "href": "https://engine.moddable.games/play/?family=reversi",
-          "stat": "3 variants",
-          "accent": "green",
-          "external": true
-        }
-      ]
+      "source": "engine-families",
+      "heading": "{{counts.engine_families}} game families. One unified engine",
+      "stat_label": "variants",
+      "stat_label_one": "variant",
+      "accents": ["blue", "red", "green", "amber"]
     },
     {
       "type": "cards",
@@ -74,17 +28,17 @@
       "items": [
         {
           "title": "Pure ES modules",
-          "body": "Zero dependencies. No build step required. Import what you need directly from source. 15 modular packages.",
+          "body": "Zero dependencies. No build step required. Import what you need directly from source, one package at a time.",
           "accent": "purple"
         },
         {
-          "title": "Six topologies",
-          "body": "Grid, Hex, Track, Pit, Graph, and Tableau. Any game board shape, from standard 8x8 to hex galaxies and card tableaux.",
+          "title": "Eight topologies",
+          "body": "Grid, Hex, Track, Pit, Graph, Tableau, Hexagonal Trisection, and Triangular. Any board shape, from standard 8x8 to hex galaxies, race tracks, and card tableaux.",
           "accent": "cyan"
         },
         {
           "title": "Pluggable AI",
-          "body": "Minimax with alpha-beta pruning. Five difficulty tiers. Family-agnostic: the same engine evaluates chess, draughts, and Go positions.",
+          "body": "Minimax with alpha-beta pruning and Monte Carlo tree search. Five difficulty tiers. Family-agnostic: the same engine evaluates chess, draughts, and Go positions.",
           "accent": "blue"
         },
         {
@@ -144,7 +98,8 @@
       "buttons": [
         { "label": "GitHub", "href": "https://github.com/Moddable-Games/moddable-engine", "style": "blue", "external": true },
         { "label": "Live Demo", "href": "https://engine.moddable.games/play/", "style": "outline-dark", "external": true },
-        { "label": "Documentation", "href": "https://engine.moddable.games/docs/", "style": "outline-dark", "external": true }
+        { "label": "Documentation", "href": "https://engine.moddable.games/docs/", "style": "outline-dark", "external": true },
+        { "label": "SDK capabilities", "href": "https://engine.moddable.games/docs/sdk.html", "style": "outline-dark", "external": true }
       ]
     }
   ]
