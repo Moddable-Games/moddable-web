@@ -1328,8 +1328,7 @@ def generate_search_index(mods, games, tools_pages, details_raw, news_items):
     else:
         game_items = games
     for game in game_items:
-        slug = game.get('slug', '')
-        entries.append({'type': 'game', 'title': game.get('title', ''), 'desc': game.get('tagline', game.get('body', '')), 'href': f'/games/{slug}/'})
+        entries.append({'type': 'game', 'title': game.get('title', ''), 'desc': game.get('desc', ''), 'href': game.get('path', '')})
 
     engine_meta = load_json(os.path.join(DATA_DIR, 'meta.json')).get('engine', {})
     engine_desc = substitute_counts(engine_meta.get('description', ''), load_counts())

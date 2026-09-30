@@ -167,6 +167,11 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-09-30
+- Search rule results use the deep link returned by the rules search API instead of building a stale `dist/` URL, and no longer show "undefined" after the game title
+- Search results for games link to the right pages and carry their descriptions
+- Linked cards (such as the Augmented Mods cards on game pages) are no longer underlined
+
 #### 2026-09-29
 - Engine page lists every playable family from the engine's own stats, named and described from the rules catalogue, each linking to its showcase page on engine.moddable.games; cached in `data/engine-families.json` for offline builds
 - Engine architecture cards corrected: eight topologies, MCTS alongside minimax, no stale package count; CTA links to the SDK capabilities table

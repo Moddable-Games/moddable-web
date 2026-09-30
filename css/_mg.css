@@ -360,6 +360,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ── Cards (generic) ─────────────────────────────────────────────────── */
 .mg-card { background: #fff; border: 1px solid var(--mg-hairline-light); border-radius: 16px; padding: 24px; }
+a.mg-card { text-decoration: none; }
 .mg-card--light { background: #fff; }
 .mg-section--white .mg-card--light { background: var(--mg-canvas-light); }
 .mg-section--white .mg-card { background: var(--mg-canvas-light); }
