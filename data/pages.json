@@ -62,7 +62,7 @@
   "forgehorde": {
     "template": "page",
     "output": "forgehorde/index.html",
-    "nav_active": "ForgeHorde",
+    "nav_active": "Developers",
     "css_files": ["developers", "cards", "press"]
   },
   "404": {

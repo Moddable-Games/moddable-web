@@ -202,7 +202,7 @@
     "tier": 1,
     "hexColor": "amber",
     "eyebrow": "FORGEHORDE",
-    "title": "A studio of open models on <em>your own</em> machine",
+    "title": "Your own <em>studio</em> of open models",
     "lede": "Pictures, music, voices and video made by open models wrapped as tools, finished in ForgeHorde's own editors, and kept with their licence and provenance. No cloud service, no credits, no node graphs.",
     "buttons": [
       { "label": "Visit forge.moddable.games", "href": "https://forge.moddable.games/", "style": "red", "external": true },

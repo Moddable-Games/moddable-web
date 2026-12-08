@@ -51,17 +51,8 @@
         { "label": "Engine", "href": "/developers/engine/" },
         { "label": "Tools API", "href": "/developers/api/" },
         { "label": "Examples", "href": "/developers/examples/" },
-        { "label": "Live Server", "href": "https://tools.moddable.games/", "external": true }
-      ]
-    },
-    {
-      "id": "ForgeHorde",
-      "href": "/forgehorde/",
-      "accent": "#ff7a2a",
-      "children": [
-        { "label": "Overview", "href": "/forgehorde/" },
-        { "label": "forge.moddable.games", "href": "https://forge.moddable.games/", "external": true },
-        { "label": "GitHub", "href": "https://github.com/Moddable-Games/forgehorde", "external": true }
+        { "label": "Live Server", "href": "https://tools.moddable.games/", "external": true },
+        { "label": "ForgeHorde", "href": "/forgehorde/" }
       ]
     },
     {
