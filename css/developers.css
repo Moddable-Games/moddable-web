@@ -6,6 +6,10 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
+/* An odd last card takes the whole row instead of leaving a gap beside it */
+.dev-landing__grid > .dev-dest-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .dev-dest-card {
   display: flex;
   flex-direction: column;

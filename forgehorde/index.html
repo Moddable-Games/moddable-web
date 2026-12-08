@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/MODDABLE/moddable-web/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/MODDABLE/moddable-web/img/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/MODDABLE/moddable-web/img/apple-touch-icon.png">
+<link rel="manifest" href="/MODDABLE/moddable-web/site.webmanifest">
+<meta name="theme-color" content="#0a0d2a">
+
+<title>ForgeHorde — Moddable.Games</title>
+<meta name="description" content="An open-source studio of open models on your own machine: pictures, music, voices and video, with editors to finish them by hand. A Moddable Games project, MIT licensed.">
+<meta property="og:title" content="ForgeHorde">
+<meta property="og:description" content="An open-source studio of open models on your own machine: pictures, music, voices and video, with editors to finish them by hand. A Moddable Games project, MIT licensed.">
+<meta property="og:url" content="https://moddable.games/forgehorde/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moddable.Games">
+<meta property="og:image" content="https://moddable.games/img/og/forgehorde.jpg?v=2.1.4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForgeHorde">
+<meta name="twitter:description" content="An open-source studio of open models on your own machine: pictures, music, voices and video, with editors to finish them by hand. A Moddable Games project, MIT licensed.">
+<meta name="twitter:image" content="https://moddable.games/img/og/forgehorde.jpg?v=2.1.4">
+<link rel="stylesheet" href="/MODDABLE/moddable-web/css/page-forgehorde.css?v=2.1.4">
+</head>
+<body>
+
+<div class="mg-navbar">
+  <header role="banner" aria-label="Search the site" class="mg-navbar__header">
+    <a href="#main-content" class="mg-skip-link">Skip to content</a>
+    <a href="/MODDABLE/moddable-web/" class="mg-navbar__logo-link">
+      <img src="/MODDABLE/moddable-web/img/moddable-logo-white.png" alt="Moddable Games" class="mg-navbar__logo-img">
+    </a>
+    <nav aria-label="Main navigation" class="mg-navbar__nav">
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/mods/" class="mg-navbar__link">Mods</a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#e63232">
+            
+            <a href="/MODDABLE/moddable-web/mods/#Conversion" class="mg-navbar__dropdown-link">Conversions</a>
+            
+            <a href="/MODDABLE/moddable-web/mods/#Rebalance" class="mg-navbar__dropdown-link">Rebalances</a>
+            
+            <a href="/MODDABLE/moddable-web/mods/#Reskin" class="mg-navbar__dropdown-link">Reskins</a>
+            
+            <a href="/MODDABLE/moddable-web/submit/" class="mg-navbar__dropdown-link">Submit Mod</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/games/" class="mg-navbar__link">Games</a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#e8a91a">
+            
+            <a href="/MODDABLE/moddable-web/games/nukes/" class="mg-navbar__dropdown-link">Nukes</a>
+            
+            <a href="/MODDABLE/moddable-web/games/planet-mongo/" class="mg-navbar__dropdown-link">Planet Mongo</a>
+            
+            <a href="/MODDABLE/moddable-web/games/endless-skies/" class="mg-navbar__dropdown-link">Endless Skies</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/tools/" class="mg-navbar__link">Tools</a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#3a9928">
+            
+            <a href="/MODDABLE/moddable-web/tools/ti/" class="mg-navbar__dropdown-link">Twilight</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/talisman/" class="mg-navbar__dropdown-link">Talisman</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/nukes/" class="mg-navbar__dropdown-link">Nukes</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/dice/" class="mg-navbar__dropdown-link">Dice</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/decks/" class="mg-navbar__dropdown-link">Decks</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/chess/" class="mg-navbar__dropdown-link">Chess</a>
+            
+            <a href="/MODDABLE/moddable-web/tools/oracles/" class="mg-navbar__dropdown-link">Oracles</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/developers/" class="mg-navbar__link">Developers</a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#8b5cf6">
+            
+            <a href="/MODDABLE/moddable-web/developers/engine/" class="mg-navbar__dropdown-link">Engine</a>
+            
+            <a href="/MODDABLE/moddable-web/developers/api/" class="mg-navbar__dropdown-link">Tools API</a>
+            
+            <a href="/MODDABLE/moddable-web/developers/examples/" class="mg-navbar__dropdown-link">Examples</a>
+            
+            <a href="https://tools.moddable.games/" class="mg-navbar__dropdown-link" target="_blank" rel="noopener">Live Server</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/forgehorde/" class="mg-navbar__link mg-navbar__link--active" aria-current="page">ForgeHorde<span class="mg-navbar__active-bar" style="background:#ff7a2a"></span></a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#ff7a2a">
+            
+            <a href="/MODDABLE/moddable-web/forgehorde/" class="mg-navbar__dropdown-link">Overview</a>
+            
+            <a href="https://forge.moddable.games/" class="mg-navbar__dropdown-link" target="_blank" rel="noopener">forge.moddable.games</a>
+            
+            <a href="https://github.com/Moddable-Games/forgehorde" class="mg-navbar__dropdown-link" target="_blank" rel="noopener">GitHub</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/about/" class="mg-navbar__link">About</a>
+        
+        <div class="mg-navbar__dropdown">
+          <div class="mg-navbar__dropdown-menu" style="--nav-accent:#6fb5ff">
+            
+            <a href="/MODDABLE/moddable-web/team/" class="mg-navbar__dropdown-link">Team</a>
+            
+            <a href="/MODDABLE/moddable-web/about/roadmap/" class="mg-navbar__dropdown-link">Roadmap</a>
+            
+            <a href="/MODDABLE/moddable-web/community/" class="mg-navbar__dropdown-link">Community</a>
+            
+            <a href="/MODDABLE/moddable-web/press/" class="mg-navbar__dropdown-link">Press</a>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="mg-navbar__item">
+        <a href="/MODDABLE/moddable-web/news/" class="mg-navbar__link">News</a>
+        
+      </div>
+      
+    </nav>
+    <div class="mg-navbar__right">
+      <a href="/MODDABLE/moddable-web/community/" class="mg-navbar__discord">DISCORD</a>
+      <button class="mg-search-trigger" aria-label="Search the site">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <a href="/MODDABLE/moddable-web/submit/" class="mg-btn mg-btn--primary mg-btn--sm">MOD A GAME</a>
+    </div>
+    <button class="mg-navbar__hamburger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </header>
+  <div class="mg-navbar__drawer">
+    <nav aria-label="Main navigation" class="mg-navbar__drawer-nav">
+      
+      <a href="/MODDABLE/moddable-web/mods/" class="mg-navbar__drawer-link">Mods</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/mods/#Conversion" class="mg-navbar__drawer-sub-link">Conversions</a>
+        
+        <a href="/MODDABLE/moddable-web/mods/#Rebalance" class="mg-navbar__drawer-sub-link">Rebalances</a>
+        
+        <a href="/MODDABLE/moddable-web/mods/#Reskin" class="mg-navbar__drawer-sub-link">Reskins</a>
+        
+        <a href="/MODDABLE/moddable-web/submit/" class="mg-navbar__drawer-sub-link">Submit Mod</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/games/" class="mg-navbar__drawer-link">Games</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/games/nukes/" class="mg-navbar__drawer-sub-link">Nukes</a>
+        
+        <a href="/MODDABLE/moddable-web/games/planet-mongo/" class="mg-navbar__drawer-sub-link">Planet Mongo</a>
+        
+        <a href="/MODDABLE/moddable-web/games/endless-skies/" class="mg-navbar__drawer-sub-link">Endless Skies</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/tools/" class="mg-navbar__drawer-link">Tools</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/tools/ti/" class="mg-navbar__drawer-sub-link">Twilight</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/talisman/" class="mg-navbar__drawer-sub-link">Talisman</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/nukes/" class="mg-navbar__drawer-sub-link">Nukes</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/dice/" class="mg-navbar__drawer-sub-link">Dice</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/decks/" class="mg-navbar__drawer-sub-link">Decks</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/chess/" class="mg-navbar__drawer-sub-link">Chess</a>
+        
+        <a href="/MODDABLE/moddable-web/tools/oracles/" class="mg-navbar__drawer-sub-link">Oracles</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/developers/" class="mg-navbar__drawer-link">Developers</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/developers/engine/" class="mg-navbar__drawer-sub-link">Engine</a>
+        
+        <a href="/MODDABLE/moddable-web/developers/api/" class="mg-navbar__drawer-sub-link">Tools API</a>
+        
+        <a href="/MODDABLE/moddable-web/developers/examples/" class="mg-navbar__drawer-sub-link">Examples</a>
+        
+        <a href="https://tools.moddable.games/" class="mg-navbar__drawer-sub-link" target="_blank" rel="noopener">Live Server</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/forgehorde/" class="mg-navbar__drawer-link mg-navbar__drawer-link--active">ForgeHorde</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/forgehorde/" class="mg-navbar__drawer-sub-link">Overview</a>
+        
+        <a href="https://forge.moddable.games/" class="mg-navbar__drawer-sub-link" target="_blank" rel="noopener">forge.moddable.games</a>
+        
+        <a href="https://github.com/Moddable-Games/forgehorde" class="mg-navbar__drawer-sub-link" target="_blank" rel="noopener">GitHub</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/about/" class="mg-navbar__drawer-link">About</a>
+      
+      <div class="mg-navbar__drawer-sub">
+        
+        <a href="/MODDABLE/moddable-web/team/" class="mg-navbar__drawer-sub-link">Team</a>
+        
+        <a href="/MODDABLE/moddable-web/about/roadmap/" class="mg-navbar__drawer-sub-link">Roadmap</a>
+        
+        <a href="/MODDABLE/moddable-web/community/" class="mg-navbar__drawer-sub-link">Community</a>
+        
+        <a href="/MODDABLE/moddable-web/press/" class="mg-navbar__drawer-sub-link">Press</a>
+        
+      </div>
+      
+      
+      <a href="/MODDABLE/moddable-web/news/" class="mg-navbar__drawer-link">News</a>
+      
+      
+    </nav>
+  </div>
+</div>
+
+<section class="mg-hero mg-hero--tier1 mg-hero--forgehorde mg-hero--has-feature">
+  <div class="mg-hero__gradient"></div>
+  
+  <div class="mg-hero__land"></div>
+  
+  <div class="mg-hero__hex mg-hero__hex--amber"></div>
+  <div class="mg-hero__fade-top"></div>
+  <div class="mg-hero__fade-bottom"></div>
+  <div class="mg-hero__glow"></div>
+  <div class="mg-hero__floats"></div>
+  <div class="mg-hero__content hero-anim">
+    <div class="mg-hero__text">
+      <div class="mg-hero__eyebrow">FORGEHORDE</div>
+      <h1 class="mg-hero__title">A studio of open models on <em>your own</em> machine</h1>
+      <p class="mg-hero__lede">Pictures, music, voices and video made by open models wrapped as tools, finished in ForgeHorde's own editors, and kept with their licence and provenance. No cloud service, no credits, no node graphs.</p>
+      
+      <div class="mg-hero__btns">
+        
+        <a href="https://forge.moddable.games/" class="mg-btn mg-btn--red" target="_blank" rel="noopener">Visit forge.moddable.games</a>
+        
+        <a href="https://github.com/Moddable-Games/forgehorde" class="mg-btn mg-btn--outline-dark" target="_blank" rel="noopener">View on GitHub</a>
+        
+      </div>
+      
+    </div>
+    
+    <div class="mg-hero__feature">
+      
+      <object type="image/svg+xml" data="/MODDABLE/moddable-web/img/hero/feature-forgehorde.svg" aria-hidden="true"></object>
+      
+      
+      
+      
+      
+    </div>
+    
+  </div>
+</section>
+
+
+<div id="main-content">
+
+
+
+
+
+<section class="forgehorde-main mg-section--tight mg-section--light">
+  <div class="mg-container">
+    
+    <div class="mg-eyebrow mg-eyebrow--red">IDEATE</div>
+    <h2 class="mg-heading-lg">Every open model is a tool</h2>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+<div class="icon-cards" data-stagger>
+  
+  <div class="icon-card icon-card--amber" data-reveal="up">
+    <div class="icon-card__stat">Pictures</div>
+    <h3 class="icon-card__title">Image and design</h3>
+    <p class="icon-card__body">FLUX.2 Klein 4B, Z-Image-Turbo and SDXL pictures; BiRefNet and SAM 3 cut-outs, Depth Anything V2, facesets and Unlimited-SVG vectors. Every form shows the model's licence and source beside it.</p>
+  </div>
+  
+  <div class="icon-card icon-card--red" data-reveal="up">
+    <div class="icon-card__stat">Audio</div>
+    <h3 class="icon-card__title">Music, voices and sound</h3>
+    <p class="icon-card__body">ACE-Step 1.5 and Stable Audio 3 music, YuE2 songs, VoxCPM2 and Kokoro voices, Whisper captions and HTDemucs stems. A finished mix renders to the Gallery as MP3 with the WAV beside it.</p>
+  </div>
+  
+  <div class="icon-card icon-card--purple" data-reveal="up">
+    <div class="icon-card__stat">Video</div>
+    <h3 class="icon-card__title">Clips and scenes</h3>
+    <p class="icon-card__body">Wan 2.2 TI2V 5B clips, talking heads, and Depth Anything parallax scenes with weather. In the Video editor, ISF effects and transitions filter tracks and span cuts.</p>
+  </div>
+  
+</div>
+
+
+
+    
+    
+    
+    
+    
+    <div class="mg-eyebrow mg-eyebrow--red">EDIT</div>
+    <h2 class="mg-heading-lg">Then shape it by hand</h2>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+<div class="icon-cards icon-cards--4" data-stagger>
+  
+  <div class="icon-card icon-card--amber" data-reveal="up">
+    <div class="icon-card__stat">Design</div>
+    <h3 class="icon-card__title">Design editor</h3>
+    <p class="icon-card__body">Comic pages and posters, Photoshop layers in, print PDF out, every picture traced to its model's licence.</p>
+  </div>
+  
+  <div class="icon-card icon-card--purple" data-reveal="up">
+    <div class="icon-card__stat">Video</div>
+    <h3 class="icon-card__title">Video editor</h3>
+    <p class="icon-card__body">Titles, music, weather, ISF effects and Whisper captions on one timeline.</p>
+  </div>
+  
+  <div class="icon-card icon-card--red" data-reveal="up">
+    <div class="icon-card__stat">Audio</div>
+    <h3 class="icon-card__title">Audio editor</h3>
+    <p class="icon-card__body">Songs from samples and WAM 2 instruments, to and from LMMS.</p>
+  </div>
+  
+  <div class="icon-card icon-card--cyan" data-reveal="up">
+    <div class="icon-card__stat">Sprite</div>
+    <h3 class="icon-card__title">Sprite editor</h3>
+    <p class="icon-card__body">Frame by frame, with onion skin, layers, shape tweens and animated WebP out.</p>
+  </div>
+  
+</div>
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+<div class="press-screenshot-grid">
+  
+  <a href="/MODDABLE/moddable-web/img/forgehorde/edit-design.jpg" target="_blank" rel="noopener" class="press-screenshot">
+    <img src="/MODDABLE/moddable-web/img/forgehorde/edit-design.jpg" alt="Design editor: a comic page laid out from kept pictures" class="press-screenshot__img">
+    <div class="press-screenshot__label">Design editor: a comic page laid out from kept pictures</div>
+  </a>
+  
+  <a href="/MODDABLE/moddable-web/img/forgehorde/edit-video.jpg" target="_blank" rel="noopener" class="press-screenshot">
+    <img src="/MODDABLE/moddable-web/img/forgehorde/edit-video.jpg" alt="Video editor: titles, music, weather and effects on one timeline" class="press-screenshot__img">
+    <div class="press-screenshot__label">Video editor: titles, music, weather and effects on one timeline</div>
+  </a>
+  
+  <a href="/MODDABLE/moddable-web/img/forgehorde/edit-audio.jpg" target="_blank" rel="noopener" class="press-screenshot">
+    <img src="/MODDABLE/moddable-web/img/forgehorde/edit-audio.jpg" alt="Audio editor: sample tracks and a notes track at 140 BPM" class="press-screenshot__img">
+    <div class="press-screenshot__label">Audio editor: sample tracks and a notes track at 140 BPM</div>
+  </a>
+  
+  <a href="/MODDABLE/moddable-web/img/forgehorde/edit-sprite.jpg" target="_blank" rel="noopener" class="press-screenshot">
+    <img src="/MODDABLE/moddable-web/img/forgehorde/edit-sprite.jpg" alt="Sprite editor: a 29-frame animation with onion skin" class="press-screenshot__img">
+    <div class="press-screenshot__label">Sprite editor: a 29-frame animation with onion skin</div>
+  </a>
+  
+</div>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+<div class="dev-cta-card" data-reveal="up">
+  <div class="mg-eyebrow">OPEN SOURCE · MIT</div>
+  <h2 class="dev-cta-card__heading">Nothing leaves the machine unless you send it</h2>
+  <p class="dev-cta-card__body">Every result is kept with the model, licence and settings that made it. People and agents use the same tools, through the browser, a REST API or an MCP server, behind scoped keys and an audit log.</p>
+  
+  
+  <div class="dev-cta-card__btns">
+    
+    <a href="https://forge.moddable.games/" class="mg-btn mg-btn--red" target="_blank" rel="noopener">Visit forge.moddable.games</a>
+    
+    <a href="https://github.com/Moddable-Games/forgehorde" class="mg-btn mg-btn--outline-dark" target="_blank" rel="noopener">View on GitHub</a>
+    
+  </div>
+  
+</div>
+
+
+
+    
+    
+  </div>
+</section>
+
+
+</div>
+
+
+<footer role="contentinfo" aria-label="Site footer" class="mg-footer">
+  <div class="mg-footer__hex" style="background-image:url('/MODDABLE/moddable-web/img/hex-grid-blue.svg')"></div>
+  <div class="mg-footer__inner">
+    <div class="mg-footer__grid">
+      
+      <div>
+        <h4 class="mg-footer__col-title"><a href="/MODDABLE/moddable-web/mods/" class="mg-footer__col-title-link">Mods</a></h4>
+        <ul class="mg-footer__col-list">
+          
+          <li><a href="/MODDABLE/moddable-web/mods/#Conversion" class="mg-footer__col-link">Conversions</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/mods/#Rebalance" class="mg-footer__col-link">Rebalances</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/mods/#Reskin" class="mg-footer__col-link">Reskins</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/submit/" class="mg-footer__col-link">Submit Mod</a></li>
+          
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="mg-footer__col-title"><a href="/MODDABLE/moddable-web/games/" class="mg-footer__col-title-link">Games</a></h4>
+        <ul class="mg-footer__col-list">
+          
+          <li><a href="/MODDABLE/moddable-web/games/endless-skies/" class="mg-footer__col-link">Endless Skies</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/games/planet-mongo/" class="mg-footer__col-link">Planet Mongo</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/games/nukes/" class="mg-footer__col-link">Nukes</a></li>
+          
+          <li><a href="https://rules.moddable.games/" class="mg-footer__col-link" target="_blank" rel="noopener">Rulebooks</a></li>
+          
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="mg-footer__col-title"><a href="/MODDABLE/moddable-web/developers/" class="mg-footer__col-title-link">Developers</a></h4>
+        <ul class="mg-footer__col-list">
+          
+          <li><a href="/MODDABLE/moddable-web/developers/engine/" class="mg-footer__col-link">Engine</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/developers/api/" class="mg-footer__col-link">Tools API</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/developers/examples/" class="mg-footer__col-link">Examples</a></li>
+          
+          <li><a href="https://tools.moddable.games/" class="mg-footer__col-link" target="_blank" rel="noopener">Live Server</a></li>
+          
+          <li><a href="https://github.com/Moddable-Games" class="mg-footer__col-link" target="_blank" rel="noopener">GitHub</a></li>
+          
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="mg-footer__col-title"><a href="/MODDABLE/moddable-web/tools/" class="mg-footer__col-title-link">Tools</a></h4>
+        <ul class="mg-footer__col-list">
+          
+          <li><a href="/MODDABLE/moddable-web/tools/ti/" class="mg-footer__col-link">Twilight</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/talisman/" class="mg-footer__col-link">Talisman</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/nukes/" class="mg-footer__col-link">Nukes</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/dice/" class="mg-footer__col-link">Dice</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/decks/" class="mg-footer__col-link">Decks</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/chess/" class="mg-footer__col-link">Chess</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/tools/oracles/" class="mg-footer__col-link">Oracles</a></li>
+          
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="mg-footer__col-title"><a href="/MODDABLE/moddable-web/community/" class="mg-footer__col-title-link">Community</a></h4>
+        <ul class="mg-footer__col-list">
+          
+          <li><a href="/MODDABLE/moddable-web/news/" class="mg-footer__col-link">News</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/about/" class="mg-footer__col-link">About</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/about/roadmap/" class="mg-footer__col-link">Roadmap</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/team/" class="mg-footer__col-link">Team</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/press/" class="mg-footer__col-link">Press</a></li>
+          
+          <li><a href="/MODDABLE/moddable-web/subscribe/" class="mg-footer__col-link">Subscribe</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+    <div class="mg-footer__bottom">
+      <span>&copy; 2026 Moddable.Games</span>
+      <span>v2.1.4</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/MODDABLE/moddable-web/js/mg-enhance.js?v=2.1.4" defer></script>
+<script src="/MODDABLE/moddable-web/js/mg-search.js?v=2.1.4" defer></script>
+</body>
+</html>
+

@@ -197,6 +197,20 @@
     "title": "Scene Forge, RPG Browser, Encounter Builder",
     "lede": "Narrative scene generation, oracle rolls, and encounter building for {{counts.rpg_systems}} tabletop RPG systems."
   },
+  "forgehorde": {
+    "section": "forgehorde",
+    "tier": 1,
+    "hexColor": "amber",
+    "eyebrow": "FORGEHORDE",
+    "title": "A studio of open models on <em>your own</em> machine",
+    "lede": "Pictures, music, voices and video made by open models wrapped as tools, finished in ForgeHorde's own editors, and kept with their licence and provenance. No cloud service, no credits, no node graphs.",
+    "buttons": [
+      { "label": "Visit forge.moddable.games", "href": "https://forge.moddable.games/", "style": "red", "external": true },
+      { "label": "View on GitHub", "href": "https://github.com/Moddable-Games/forgehorde", "style": "outline-dark", "external": true }
+    ],
+    "feature": "svg",
+    "feature_src": "/img/hero/feature-forgehorde.svg"
+  },
   "404": {
     "section": "about",
     "tier": 2,

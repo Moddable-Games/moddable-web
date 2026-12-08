@@ -1,0 +1,96 @@
+{
+  "has_sidebar": false,
+  "sections": [
+    {
+      "type": "cards",
+      "card_style": "icon",
+      "eyebrow": "IDEATE",
+      "eyebrow_color": "red",
+      "heading": "Every open model is a tool",
+      "items": [
+        {
+          "stat": "Pictures",
+          "title": "Image and design",
+          "body": "FLUX.2 Klein 4B, Z-Image-Turbo and SDXL pictures; BiRefNet and SAM 3 cut-outs, Depth Anything V2, facesets and Unlimited-SVG vectors. Every form shows the model's licence and source beside it.",
+          "accent": "amber"
+        },
+        {
+          "stat": "Audio",
+          "title": "Music, voices and sound",
+          "body": "ACE-Step 1.5 and Stable Audio 3 music, YuE2 songs, VoxCPM2 and Kokoro voices, Whisper captions and HTDemucs stems. A finished mix renders to the Gallery as MP3 with the WAV beside it.",
+          "accent": "red"
+        },
+        {
+          "stat": "Video",
+          "title": "Clips and scenes",
+          "body": "Wan 2.2 TI2V 5B clips, talking heads, and Depth Anything parallax scenes with weather. In the Video editor, ISF effects and transitions filter tracks and span cuts.",
+          "accent": "purple"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "card_style": "icon",
+      "eyebrow": "EDIT",
+      "eyebrow_color": "red",
+      "heading": "Then shape it by hand",
+      "columns": "4",
+      "items": [
+        {
+          "stat": "Design",
+          "title": "Design editor",
+          "body": "Comic pages and posters, Photoshop layers in, print PDF out, every picture traced to its model's licence.",
+          "accent": "amber"
+        },
+        {
+          "stat": "Video",
+          "title": "Video editor",
+          "body": "Titles, music, weather, ISF effects and Whisper captions on one timeline.",
+          "accent": "purple"
+        },
+        {
+          "stat": "Audio",
+          "title": "Audio editor",
+          "body": "Songs from samples and WAM 2 instruments, to and from LMMS.",
+          "accent": "red"
+        },
+        {
+          "stat": "Sprite",
+          "title": "Sprite editor",
+          "body": "Frame by frame, with onion skin, layers, shape tweens and animated WebP out.",
+          "accent": "cyan"
+        }
+      ]
+    },
+    {
+      "type": "screenshots",
+      "items": [
+        { "src": "/img/forgehorde/edit-design.jpg", "label": "Design editor: a comic page laid out from kept pictures" },
+        { "src": "/img/forgehorde/edit-video.jpg", "label": "Video editor: titles, music, weather and effects on one timeline" },
+        { "src": "/img/forgehorde/edit-audio.jpg", "label": "Audio editor: sample tracks and a notes track at 140 BPM" },
+        { "src": "/img/forgehorde/edit-sprite.jpg", "label": "Sprite editor: a 29-frame animation with onion skin" }
+      ]
+    },
+    {
+      "type": "cta",
+      "style": "dark",
+      "cta_eyebrow": "OPEN SOURCE · MIT",
+      "cta_heading": "Nothing leaves the machine unless you send it",
+      "cta_body": "Every result is kept with the model, licence and settings that made it. People and agents use the same tools, through the browser, a REST API or an MCP server, behind scoped keys and an audit log.",
+      "buttons": [
+        {
+          "label": "Visit forge.moddable.games",
+          "href": "https://forge.moddable.games/",
+          "style": "red",
+          "external": true
+        },
+        {
+          "label": "View on GitHub",
+          "href": "https://github.com/Moddable-Games/forgehorde",
+          "style": "outline-dark",
+          "external": true
+        }
+      ]
+    }
+  ]
+}

@@ -55,6 +55,16 @@
       ]
     },
     {
+      "id": "ForgeHorde",
+      "href": "/forgehorde/",
+      "accent": "#ff7a2a",
+      "children": [
+        { "label": "Overview", "href": "/forgehorde/" },
+        { "label": "forge.moddable.games", "href": "https://forge.moddable.games/", "external": true },
+        { "label": "GitHub", "href": "https://github.com/Moddable-Games/forgehorde", "external": true }
+      ]
+    },
+    {
       "id": "About",
       "href": "/about/",
       "accent": "#6fb5ff",

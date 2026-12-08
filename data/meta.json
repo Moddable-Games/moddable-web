@@ -137,6 +137,12 @@
     "url": "https://moddable.games/tools/oracles/",
     "image": "https://moddable.games/img/og/tools-oracles.png"
   },
+  "forgehorde": {
+    "title": "ForgeHorde",
+    "description": "An open-source studio of open models on your own machine: pictures, music, voices and video, with editors to finish them by hand. A Moddable Games project, MIT licensed.",
+    "url": "https://moddable.games/forgehorde/",
+    "image": "https://moddable.games/img/og/forgehorde.jpg"
+  },
   "404": {
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist.",

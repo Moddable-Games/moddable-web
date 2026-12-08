@@ -168,6 +168,10 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-08
+- ForgeHorde page at `/forgehorde/`, with its own menu item and a card on the Developers page: what it makes (pictures, music and voices, video), its Design, Video, Audio and Sprite editors with screenshots, and links to forge.moddable.games and the MIT-licensed repository
+- Heroes with a side graphic keep their buttons aligned with the text instead of centred
+- Icon card sections can set `columns` (4 lays out in one row on desktop, two on tablets); an odd last card on the Developers page spans the full row
+- Press-kit and ForgeHorde screenshot captions are no longer underlined
 - Hex map links (Generate Map buttons, Colony, news figures) open the engine's play page (`engine.moddable.games/play/?game=X`) instead of the legacy hex.moddable.games generator
 - Tools API page lists the Skills, Code Mode and Feedback namespaces, with tool counts from the universal stats
 - Engine page's topology count comes from engine stats instead of being written by hand

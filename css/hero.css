@@ -171,6 +171,9 @@
 .mg-hero--has-feature .mg-hero__lede {
   margin: 0;
 }
+.mg-hero--has-feature .mg-hero__btns {
+  justify-content: flex-start;
+}
 @media (max-width: 768px) {
   .mg-hero--has-feature .mg-hero__content {
     flex-direction: column;
@@ -183,6 +186,10 @@
   }
   .mg-hero--has-feature .mg-hero__lede {
     margin: 0 auto;
+  }
+  .mg-hero--has-feature .mg-hero__btns {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }
 
@@ -264,6 +271,12 @@
   --hero-accent-alpha: rgba(139,92,246,0.55);
   --hero-glow: rgba(139,92,246,0.35);
   --hero-mid: #3b1a80;
+}
+.mg-hero--forgehorde {
+  --hero-accent: #ff7a2a;
+  --hero-accent-alpha: rgba(255,122,42,0.55);
+  --hero-glow: rgba(255,122,42,0.35);
+  --hero-mid: #5c2a10;
 }
 .mg-hero--about {
   --hero-accent: #6fb5ff;
