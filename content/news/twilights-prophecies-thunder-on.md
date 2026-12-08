@@ -46,11 +46,11 @@ Despite its fabled length, the Moddable team play as frequently as possible. Ove
 
 <div class="prose-callout">
   <strong>Built on Hexmaps</strong>
-  Our <a href="/tools/ti/">TI4 tools</a> (faction picker, objectives tracker, and agenda voter) are powered by the same <a href="/engines/moddable-hexmaps/">Hexmaps engine</a> that runs Nukes and Talisman Worlds. Galaxy generation, tile adjacency, and player positioning all share infrastructure.
+  Our <a href="/tools/ti/">TI4 tools</a> (faction picker, objectives tracker, and agenda voter) are powered by the same <a href="/developers/engine/">Hexmaps engine</a> that runs Nukes and Talisman Worlds. Galaxy generation, tile adjacency, and player positioning all share infrastructure.
 </div>
 
 <figure class="breakout">
-  <a href="https://hex.moddable.games/generate/?game=twilight&amp;style=artistic&amp;layout=hyper" target="_blank" rel="noopener">
+  <a href="https://engine.moddable.games/play/?game=twilight" target="_blank" rel="noopener">
     <img src="/img/news/hyper-imperium-hexmap.png" alt="Hyper Imperium galaxy rendered in Moddable Hexmaps" loading="lazy">
   </a>
   <figcaption>The Hyper Imperium map running in our Hexmaps engine.</figcaption>

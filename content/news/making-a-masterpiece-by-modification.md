@@ -47,7 +47,7 @@ These are not obscure thought experiments. They are played competitively, publis
 
 <div class="prose-callout">
   <strong>74 variants and counting</strong>
-  Our <a href="/engines/moddable-chess/">Moddable Chess Engine</a> hosts 74 playable variants, from Fischer Random to Atomic Chess. Each one a new chapter in chess's 1,500-year modding history.
+  Our <a href="/developers/engine/">Moddable Chess Engine</a> hosts 74 playable variants, from Fischer Random to Atomic Chess. Each one a new chapter in chess's 1,500-year modding history.
 </div>
 
 ## Why this matters to us

@@ -51,7 +51,7 @@
         { "label": "Engine", "href": "/developers/engine/" },
         { "label": "Tools API", "href": "/developers/api/" },
         { "label": "Examples", "href": "/developers/examples/" },
-        { "label": "Live Server", "href": "https://tools.moddable.games/" }
+        { "label": "Live Server", "href": "https://tools.moddable.games/", "external": true }
       ]
     },
     {

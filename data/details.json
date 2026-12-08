@@ -55,7 +55,7 @@
         ],
         [
           "Generate Map",
-          "https://hex.moddable.games/generate/?game=nukes",
+          "https://engine.moddable.games/play/?game=nukes",
           "outline-dark"
         ]
       ],
@@ -241,7 +241,7 @@
       "hero": [
         [
           "Generate Map",
-          "https://hex.moddable.games/generate/?game=mongo",
+          "https://engine.moddable.games/play/?game=mongo",
           "green"
         ],
         [
@@ -255,7 +255,7 @@
         "playtest-btns": [
           [
             "Generate Map",
-            "https://hex.moddable.games/generate/?game=mongo",
+            "https://engine.moddable.games/play/?game=mongo",
             "green"
           ],
           [
@@ -378,7 +378,7 @@
         "buttons": [
           {
             "label": "Generate Map",
-            "href": "https://hex.moddable.games/generate/?game=mongo",
+            "href": "https://engine.moddable.games/play/?game=mongo",
             "style": "green",
             "external": true
           },
@@ -458,7 +458,7 @@
       "hero": [
         [
           "Generate Map",
-          "https://hex.moddable.games/generate/?game=endless-skies",
+          "https://engine.moddable.games/play/?game=endless",
           "blue"
         ],
         [
@@ -472,7 +472,7 @@
         "dev-btns": [
           [
             "Generate Map",
-            "https://hex.moddable.games/generate/?game=endless-skies",
+            "https://engine.moddable.games/play/?game=endless",
             "blue"
           ],
           [
@@ -595,7 +595,7 @@
         "buttons": [
           {
             "label": "Generate Map",
-            "href": "https://hex.moddable.games/generate/?game=endless-skies",
+            "href": "https://engine.moddable.games/play/?game=endless",
             "style": "blue",
             "external": true
           },
@@ -873,7 +873,7 @@
         ],
         [
           "Hex Generator",
-          "https://hex.moddable.games/generate/?game=talisman",
+          "https://engine.moddable.games/play/?game=talisman",
           "outline-dark"
         ]
       ],
@@ -1949,8 +1949,8 @@
     "buttons": {
       "hero": [
         [
-          "hex.moddable.games",
-          "https://hex.moddable.games/",
+          "engine.moddable.games",
+          "https://engine.moddable.games/play/?game=nukes",
           "green"
         ],
         [
@@ -1962,12 +1962,12 @@
       "cta": [
         [
           "Try Engine",
-          "https://hex.moddable.games/generate/",
+          "https://engine.moddable.games/play/?game=nukes",
           "green"
         ],
         [
           "Read Docs",
-          "https://hex.moddable.games/docs/",
+          "https://engine.moddable.games/docs/",
           "outline-dark"
         ]
       ]
@@ -1989,7 +1989,7 @@
         "n": "03",
         "title": "Colony",
         "body": "Resource extraction on alien worlds. Procedural hex terrain with biomes, hazards, and contested mining sites.",
-        "href": "https://hex.moddable.games/generate/?game=colony"
+        "href": "https://engine.moddable.games/play/?game=colony"
       },
       {
         "n": "04",
@@ -2049,7 +2049,7 @@
       {
         "title": "Colony",
         "body": "Resource extraction on alien worlds. Procedural terrain with biomes, hazards, and contested mining sites.",
-        "href": "https://hex.moddable.games/generate/?game=colony",
+        "href": "https://engine.moddable.games/play/?game=colony",
         "accent": "#3a9928",
         "external": true
       },
@@ -2088,13 +2088,13 @@
         "buttons": [
           {
             "label": "Try Engine",
-            "href": "https://hex.moddable.games/generate/",
+            "href": "https://engine.moddable.games/play/?game=nukes",
             "style": "green",
             "external": true
           },
           {
             "label": "Read Docs",
-            "href": "https://hex.moddable.games/docs/",
+            "href": "https://engine.moddable.games/docs/",
             "style": "outline-dark",
             "external": true
           }

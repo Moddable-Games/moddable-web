@@ -27,7 +27,7 @@ Then make it modular. Boards should have an infinite number of possible setups, 
 
 > "If you change the board, you change the game. If you make the board modular, you make the game infinite."
 
-This is the principle behind our [Hexmaps engine](/engines/moddable-hexmaps/): procedural hex grids that generate a different board every session. The same engine powers [Nukes](/games/nukes/), [Talisman Worlds](/mods/talisman-worlds/), and [Endless Skies](/games/endless-skies/).
+This is the principle behind our [Hexmaps engine](/developers/engine/): procedural hex grids that generate a different board every session. The same engine powers [Nukes](/games/nukes/), [Talisman Worlds](/mods/talisman-worlds/), and [Endless Skies](/games/endless-skies/).
 
 ## Accessibility first
 

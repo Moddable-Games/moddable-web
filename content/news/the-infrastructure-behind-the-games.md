@@ -14,7 +14,7 @@ We want to be able to build moddable games, and for those games to be easily mod
 
 ## Moddable Hexmaps
 
-[Hexmaps](/engines/moddable-hexmaps/) is that platform made real. It generates, renders, and edits hex-based game boards via Canvas. Flat-top or pointy-top, any ring count, seeded RNG for reproducible generation, click-to-edit, JSON export/import, and a full URL param API for embedding. Six games already consume it:
+[Hexmaps](/developers/engine/) is that platform made real. It generates, renders, and edits hex-based game boards via Canvas. Flat-top or pointy-top, any ring count, seeded RNG for reproducible generation, click-to-edit, JSON export/import, and a full URL param API for embedding. Six games already consume it:
 
 - **[Nukes](/games/nukes/)** — territory maps with terrain generation across 2-6 rings
 - **[Talisman Worlds](/mods/talisman-worlds/)** — ring-based adventure boards with encounters
@@ -26,13 +26,13 @@ We want to be able to build moddable games, and for those games to be easily mod
 Each game registers through `HexApp.registerGame` with its own terrain palette, generation rules, and editor controls. The engine handles coordinate math, rendering, sidebar UI, and embed bridging. The game plugin handles flavour.
 
 <figure>
-  <a href="https://hex.moddable.games" target="_blank" rel="noopener"><img src="/img/news/nukes-online.png" alt="Hexmaps engine rendering a Nukes game board" loading="lazy"></a>
+  <a href="https://engine.moddable.games/play/?game=nukes" target="_blank" rel="noopener"><img src="/img/news/nukes-online.png" alt="Hexmaps engine rendering a Nukes game board" loading="lazy"></a>
   <figcaption>Hexmaps renders Nukes online, in the rulebook PDF, and on this site.</figcaption>
 </figure>
 
 ## Moddable Chess Engine
 
-While Hexmaps powers our spatial games, [MCE](/engines/moddable-chess/) powers everything with pieces that move. A modular chess engine with 74 playable variants across boards from 4x8 to 12x8. Its architecture is plugin-based: each variant is a self-contained file that registers custom pieces, rules, win conditions, and board layouts through a declarative API.
+While Hexmaps powers our spatial games, [MCE](/developers/engine/) powers everything with pieces that move. A modular chess engine with 74 playable variants across boards from 4x8 to 12x8. Its architecture is plugin-based: each variant is a self-contained file that registers custom pieces, rules, win conditions, and board layouts through a declarative API.
 
 [Dungeon Chess](/mods/dungeon-chess/) is the most extreme consumer. Four factions, 24 units, terrain hazards, special abilities, and AI opponents, all running on the same engine as Fischer Random and Atomic Chess. It needed everything: custom rendering, terrain, capture interception, multi-step turns. The engine had to become a platform, not a library.
 

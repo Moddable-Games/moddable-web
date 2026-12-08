@@ -39,7 +39,7 @@
         { "title": "Nukes", "href": "/games/nukes/" },
         { "title": "Planet Mongo", "href": "/games/planet-mongo/" },
         { "title": "Endless Skies", "href": "/games/endless-skies/" },
-        { "title": "Colony", "href": "https://hex.moddable.games/generate/?game=colony" },
+        { "title": "Colony", "href": "https://engine.moddable.games/play/?game=colony" },
         { "title": "Talisman Worlds", "href": "/mods/talisman-worlds/" },
         { "title": "Hyper Imperium", "href": "/mods/hyper-imperium/" }
       ]

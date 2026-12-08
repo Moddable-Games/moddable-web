@@ -101,6 +101,30 @@
           "stat": "{{counts.tools_utilities}} tools",
           "accent": "amber",
           "external": true
+        },
+        {
+          "title": "Skills",
+          "body": "Step-by-step guides to the common tool chains, for clients without the MCP skills extension.",
+          "href": "https://tools.moddable.games/#skills",
+          "stat": "{{counts.tools_skills}} tools",
+          "accent": "green",
+          "external": true
+        },
+        {
+          "title": "Code Mode",
+          "body": "Two tools that take a script: search the tool catalogue, or chain tool calls in an isolated sandbox and get back only the answer.",
+          "href": "https://tools.moddable.games/#codemode",
+          "stat": "{{counts.tools_codemode}} tools",
+          "accent": "blue",
+          "external": true
+        },
+        {
+          "title": "Feedback",
+          "body": "Report a tool that failed, answered wrongly or lacked something. Repeats count as votes, and a person reads every report.",
+          "href": "https://tools.moddable.games/#feedback",
+          "stat": "{{counts.tools_feedback}} tool",
+          "accent": "red",
+          "external": true
         }
       ]
     },

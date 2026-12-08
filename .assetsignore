@@ -6,3 +6,4 @@ build/
 .wrangler/
 CLAUDE.md
 wrangler.jsonc
+.DS_Store

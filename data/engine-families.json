@@ -1,11 +1,11 @@
 {
-  "generated": "2026-09-28",
+  "generated": "2026-12-06",
   "families": [
     {
       "slug": "chess",
       "title": "Chess",
       "tagline": "Every chess variant, one engine",
-      "variants": 149
+      "variants": 150
     },
     {
       "slug": "shogi",
@@ -80,6 +80,12 @@
       "variants": 5
     },
     {
+      "slug": "landlords-game",
+      "title": "The Landlord's Game",
+      "tagline": "Elizabeth Magie's 1904 economic satire, in five variants from patent to Prosperity",
+      "variants": 5
+    },
+    {
       "slug": "double-six-dominoes",
       "title": "Double-Six Dominoes",
       "tagline": "Match the pips, build the chain, score the ends",
@@ -89,6 +95,12 @@
       "slug": "flower-48",
       "title": "Flower 48",
       "tagline": "Japanese flower cards: 12 monthly suits, 48 cards",
+      "variants": 4
+    },
+    {
+      "slug": "lattaque",
+      "title": "L'Attaque",
+      "tagline": "Hidden-rank warfare — the original family that spawned Stratego",
       "variants": 4
     },
     {
@@ -173,12 +185,6 @@
       "slug": "surakarta",
       "title": "Surakarta",
       "tagline": "The loop-capture game of Java: capture through the corner arcs",
-      "variants": 1
-    },
-    {
-      "slug": "landlords-game",
-      "title": "The Landlord's Game",
-      "tagline": "Elizabeth Magie's 1904 economic satire — five variants spanning the game's full history from patent to Prosperity",
       "variants": 1
     }
   ]

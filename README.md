@@ -167,6 +167,13 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-12-08
+- Hex map links (Generate Map buttons, Colony, news figures) open the engine's play page (`engine.moddable.games/play/?game=X`) instead of the legacy hex.moddable.games generator
+- Tools API page lists the Skills, Code Mode and Feedback namespaces, with tool counts from the universal stats
+- Engine page's topology count comes from engine stats instead of being written by hand
+- `/engines/moddable-chess/` redirects to the engine page; production had been serving a stale build of the old page with broken asset paths. News articles link to `/developers/engine/` directly
+- Markdown links to other sites open in a new tab, and so does the Live Server menu link
+
 #### 2026-09-30
 - Search rule results use the deep link returned by the rules search API instead of building a stale `dist/` URL, and no longer show "undefined" after the game title
 - Search results for games link to the right pages and carry their descriptions

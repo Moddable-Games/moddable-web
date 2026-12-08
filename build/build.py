@@ -83,6 +83,7 @@ def refresh_counts():
         'engine_board_families': engine.get('boardFamilies'),
         'engine_tiles': engine.get('tiles'),
         'engine_tests': engine.get('testsPassing'),
+        'engine_topologies': engine.get('topologies'),
         'chess_puzzles': engine.get('puzzles'),
         'chess_variants': engine.get('playableByFamily', {}).get('chess'),
         'games_count': rules_games.get('total'),
@@ -101,6 +102,9 @@ def refresh_counts():
         'tools_oracles': namespaces.get('oracles'),
         'tools_games': namespaces.get('games'),
         'tools_utilities': namespaces.get('utilities'),
+        'tools_skills': namespaces.get('skills'),
+        'tools_codemode': namespaces.get('codemode'),
+        'tools_feedback': namespaces.get('feedback'),
         'page_count': web.get('pages'),
         'news_count': web.get('news_articles'),
         'mods_count': web.get('mods_listed'),
@@ -395,7 +399,11 @@ def inline_format(text):
     # Inline images
     text = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', r'<img src="\2" alt="\1" loading="lazy">', text)
     # Links
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    def link(m):
+        label, href = m.group(1), m.group(2)
+        external = ' target="_blank" rel="noopener"' if href.startswith(('http://', 'https://')) else ''
+        return f'<a href="{href}"{external}>{label}</a>'
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
     # Bold
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     # Italic
@@ -1081,6 +1089,8 @@ def build_site():
     # Map detail keys to page types and slugs
     GAME_KEYS = {'nukes': 'nukes', 'mongo': 'planet-mongo', 'endless-skies': 'endless-skies'}
     ENGINE_KEYS = {'chess': 'chess', 'moddable-hexmaps': 'moddable-hexmaps'}
+    # Older slugs that were once live pages and still have inbound links
+    LEGACY_ENGINE_SLUGS = {'chess': ['moddable-chess']}
     MOD_SLUGS = set()
     for mod in mods:
         path = mod.get('path', '')
@@ -1095,11 +1105,12 @@ def build_site():
         elif key in ENGINE_KEYS:
             # Write redirect pages for deprecated engine detail pages
             redirect_html = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="refresh" content="0;url=/developers/engine/">\n<link rel="canonical" href="https://moddable.games/developers/engine/">\n<title>Redirecting…</title>\n</head>\n<body>\n<p>This page has moved to <a href="/developers/engine/">/developers/engine/</a>.</p>\n</body>\n</html>'
-            redir_path = os.path.join(ROOT, f'engines/{slug}/index.html')
-            os.makedirs(os.path.dirname(redir_path), exist_ok=True)
-            with open(redir_path, 'w') as f:
-                f.write(redirect_html)
-            print(f'  Redirect: engines/{slug}/index.html → /developers/engine/')
+            for redirect_slug in [slug] + LEGACY_ENGINE_SLUGS.get(key, []):
+                redir_path = os.path.join(ROOT, f'engines/{redirect_slug}/index.html')
+                os.makedirs(os.path.dirname(redir_path), exist_ok=True)
+                with open(redir_path, 'w') as f:
+                    f.write(redirect_html)
+                print(f'  Redirect: engines/{redirect_slug}/index.html → /developers/engine/')
         elif slug in MOD_SLUGS:
             ctx, output_path = prepare_detail_context(key, detail_data, 'mod', 'Mods')
             build('detail', ctx, output_path)

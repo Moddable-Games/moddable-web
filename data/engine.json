@@ -32,7 +32,7 @@
           "accent": "purple"
         },
         {
-          "title": "Eight topologies",
+          "title": "{{counts.engine_topologies}} topologies",
           "body": "Grid, Hex, Track, Pit, Graph, Tableau, Hexagonal Trisection, and Triangular. Any board shape, from standard 8x8 to hex galaxies, race tracks, and card tableaux.",
           "accent": "cyan"
         },

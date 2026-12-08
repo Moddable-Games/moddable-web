@@ -42,6 +42,6 @@ The infamous board has remained the same for nearly half a century. Three region
   Replace the fixed spiral with a modular hex grid. Every game generates a unique geography. The regions still exist (outer, middle, inner) but their shape, connections, and dangers shift every session.
 </div>
 
-This is precisely what [Talisman Worlds](/mods/talisman-worlds/) addresses. Built on our [Hexmaps engine](/engines/moddable-hexmaps/), it replaces the static board with 61 hexagonal tiles across four concentric rings plus a hidden ending. Every game generates a different board layout, with Dungeon expansion support included.
+This is precisely what [Talisman Worlds](/mods/talisman-worlds/) addresses. Built on our [Hexmaps engine](/developers/engine/), it replaces the static board with 61 hexagonal tiles across four concentric rings plus a hidden ending. Every game generates a different board layout, with Dungeon expansion support included.
 
 [Talisman Worlds](/mods/talisman-worlds/) is available in the mods library. Download it, shuffle the tiles, and discover a Talisman you have never played before.

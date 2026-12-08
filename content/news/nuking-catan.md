@@ -61,7 +61,7 @@ Where Nukes sits in the lineage of deterministic strategy:
 
 ## Play it online
 
-You do not need a Catan set. Nukes is live at [nukes.moddable.games](https://nukes.moddable.games) with the full board, online multiplayer, and async play. Built on our open-source [Hexmaps engine](/engines/moddable-hexmaps/).
+You do not need a Catan set. Nukes is live at [nukes.moddable.games](https://nukes.moddable.games) with the full board, online multiplayer, and async play. Built on our open-source [Hexmaps engine](/developers/engine/).
 
 <figure>
   <a href="https://nukes.moddable.games" target="_blank" rel="noopener"><img src="/img/news/nukes-online.png" alt="Nukes online game interface showing hex board with units" loading="lazy"></a>
