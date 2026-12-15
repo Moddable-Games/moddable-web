@@ -19,6 +19,20 @@ const params = new URLSearchParams(location.search)
 let family = params.get('family') || 'chess'
 let variant = params.get('variant') || 'standard'
 
+// The variant a family opens on when the address does not name one. Most
+// families have a 'standard'; these do not, and their first variant
+// alphabetically is not the game most people mean.
+const OPENING_VARIANT = {
+  draughts: 'english',
+  mancala: 'kalah',
+  morris: 'nine-mens-morris',
+}
+
+function openingVariant(slugs) {
+  const preferred = [OPENING_VARIANT[family], 'standard'].find(slug => slugs.includes(slug))
+  return preferred || slugs[0] || 'standard'
+}
+
 function labelFor(slug) {
   return slug
     .replace(/([a-z])([A-Z])/g, '$1 $2')
@@ -46,17 +60,30 @@ function rememberChoice() {
   rulesLink.href = `${RULES_SITE}/${encodeURIComponent(family)}/variants/${encodeURIComponent(variant)}/`
 }
 
-const embed = tools.embed.play(boardWrap, {
-  params: { family, variant, difficulty: difficultySelect.value },
-  title: 'Moddable.Games board',
-  height: 620,
-  onReady: () => boardWrap.classList.add('is-ready'),
-})
+function opponent() {
+  return document.querySelector('input[name="opponent"]:checked').value
+}
+
+// The engine's embed can change variant in place but not family, so a new
+// family loads a fresh board carrying the current choices.
+let embed
+function mountBoard() {
+  boardWrap.classList.remove('is-ready')
+  statusLine.textContent = ''
+  embed = tools.embed.play(boardWrap, {
+    params: { family, variant, difficulty: difficultySelect.value, opponent: opponent() },
+    title: 'Moddable.Games board',
+    height: 620,
+    onReady: () => boardWrap.classList.add('is-ready'),
+  })
+}
+mountBoard()
 
 async function loadVariants() {
   const result = await tools.play.listVariants({ family })
   const variants = (result.result || result).variants || []
-  if (!variants.some(v => (v.slug || v.name) === variant)) variant = variants[0]?.slug || 'standard'
+  const slugs = variants.map(v => v.slug || v.name)
+  if (!slugs.includes(variant)) variant = openingVariant(slugs)
   fillSelect(variantSelect, variants.map(v => {
     const value = v.slug || v.name
     return { value, label: v.label || labelFor(value) }
@@ -77,10 +104,9 @@ async function loadFamilies() {
 
 familySelect.addEventListener('change', async () => {
   family = familySelect.value
-  variant = 'standard'
+  variant = ''
   await loadVariants()
-  embed.setFamily(family)
-  embed.setVariant(variant)
+  mountBoard()
   rememberChoice()
 })
 

@@ -168,6 +168,7 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-15
+- Play page: choosing another game loads its board straight away (the engine embed changes variant in place but not family, so the board now reloads for a new family), and families without a standard variant open on the one most people mean: English draughts, Kalah, Nine Men's Morris
 - The variant count beside the 46 rulebooks is now the rules site's own headline figure (336: rule variants plus component games), so the homepage, games page and rules site agree
 - Play page (`/play/`), first item in the main nav, linked in the footer's Tools column and listed in the sitemap and search: every engine family and variant against the computer in the site's own design, with the board from the engine embed, a link to each variant's rules, and routes on to rooms, embeds, the MCP tools and the engine. The address carries the game (`?family=chess&variant=almost-chess`), and the retired chess.moddable.games sends its players here. Its share card shows real chess, xiangqi and shogi boards from the engine
 - Chess links in news articles and the chess detail page open the new play page instead of the engine's
