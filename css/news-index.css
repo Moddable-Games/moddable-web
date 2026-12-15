@@ -39,6 +39,7 @@ body { background: #f5f4ef; }
 
 /* Results bar */
 .news-results-bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; background: #fff; border: 1px solid #e6e3d8; border-radius: 12px; margin-bottom: 8px; }
+.news-results-bar[hidden] { display: none; }
 .news-results-bar__text { font-family: var(--mg-font-body); font-size: 14px; color: var(--mg-ink); }
 .news-results-bar__clear { font-family: var(--mg-font-body); font-size: 13px; font-weight: 600; color: #0c4f8d; text-decoration: none; white-space: nowrap; }
 .news-results-bar__clear:hover { text-decoration: underline; }

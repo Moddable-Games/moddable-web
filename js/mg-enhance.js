@@ -232,7 +232,7 @@
       var filtering = activeTopic || activeMonth || query;
       if (featured) featured.style.display = filtering ? 'none' : '';
       if (resultsBar) {
-        resultsBar.style.display = filtering ? '' : 'none';
+        resultsBar.hidden = !filtering;
         var label = activeTopic || activeMonth || query;
         if (resultsText) resultsText.textContent = 'Showing ' + visible + ' of ' + total + ' posts for ' + label;
       }

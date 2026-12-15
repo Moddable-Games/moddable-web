@@ -168,6 +168,7 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-15
+- No inline styles: the colours, gradients and background images the templates take from the data now leave the build as classes named from a hash of their declarations, written once into `css/generated-styles.css` (106 rules) and loaded on every page; computed styles were checked identical on all 56 pages. The news results bar uses `hidden` instead of a style toggle
 - Footer: ForgeHorde in the Developers column, matching the top nav
 - Play page: a bar across the top of the board names the game and says whose move it is; when a game ends it turns cyan with the result and a New game button, and it stays with the board in fullscreen, so a finished game never looks frozen
 - Play page: Rules and Fullscreen buttons side by side in the sidebar; Fullscreen shows only the table (the browser's own fullscreen, or a full-window panel where a browser has none), with an exit button and Esc
