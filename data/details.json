@@ -1376,8 +1376,8 @@
         "3"
       ],
       [
-        "Engine",
-        "v0.7.1"
+        "Game families",
+        "{{counts.engine_families}}"
       ],
       [
         "Board types",
@@ -1391,13 +1391,13 @@
     "buttons": {
       "hero": [
         [
-          "chess.moddable.games",
-          "https://chess.moddable.games/",
+          "Play chess",
+          "https://engine.moddable.games/play/?family=chess",
           "blue"
         ],
         [
           "GitHub",
-          "https://github.com/Moddable-Games/moddable-chess",
+          "https://github.com/Moddable-Games/moddable-engine",
           "outline-dark"
         ]
       ],
@@ -1488,14 +1488,14 @@
         "body": "Create private sessions. Hand off mid-game between phone, tablet, and laptop. Pause a session in May, finish it in October. The board waits.",
         "buttons": [
           {
-            "label": "Try Engine",
-            "href": "https://chess.moddable.games/play/",
+            "label": "Play chess",
+            "href": "https://engine.moddable.games/play/?family=chess",
             "style": "blue",
             "external": true
           },
           {
             "label": "Read Docs",
-            "href": "https://chess.moddable.games/docs/",
+            "href": "https://engine.moddable.games/docs/chess.html",
             "style": "outline-dark",
             "external": true
           }

@@ -20,7 +20,7 @@ Not a free-for-all. Structured openness. The distinction matters and is often mi
   <figcaption>Every rulebook is forkable. Dungeon Chess rules, free to read, remix, and redistribute.</figcaption>
 </figure>
 
-This is not a static PDF. The [Dungeon Chess](/mods/dungeon-chess/) rulebook is written in markdown, version-controlled in Git, and compiled into both the formatted web page above and the data that powers the [online game itself](https://chess.moddable.games). When a rule changes in the source file, the website updates, the game engine synchronises, and every player sees the same version. One source of truth, multiple outputs. The rulebook is not documentation about the game. It is the game.
+This is not a static PDF. The [Dungeon Chess](/mods/dungeon-chess/) rulebook is written in markdown, version-controlled in Git, and compiled into both the formatted web page above and the data that powers the [online game itself](https://engine.moddable.games/play/?family=chess). When a rule changes in the source file, the website updates, the game engine synchronises, and every player sees the same version. One source of truth, multiple outputs. The rulebook is not documentation about the game. It is the game.
 
 ## It already happened
 

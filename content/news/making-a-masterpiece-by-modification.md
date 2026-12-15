@@ -39,10 +39,10 @@ Because for all its prestige, chess can get... well, a little square. Over the y
 These are not obscure thought experiments. They are played competitively, published in books, and coded into engines. Chess has always been modified. The version we play today is simply the mod that won.
 
 <figure class="breakout">
-  <a href="https://chess.moddable.games/play/?variant=grand" target="_blank" rel="noopener">
+  <a href="https://engine.moddable.games/play/?family=chess&amp;variant=grand" target="_blank" rel="noopener">
     <img src="/img/engine-chess-screenshot.png" alt="Grand Chess (10x10) running in the Moddable Chess Engine" loading="lazy">
   </a>
-  <figcaption>Grand Chess on a 10x10 board. One of 70+ variants playable at chess.moddable.games.</figcaption>
+  <figcaption>Grand Chess on a 10x10 board. One of 70+ variants playable on the Moddable engine.</figcaption>
 </figure>
 
 <div class="prose-callout">

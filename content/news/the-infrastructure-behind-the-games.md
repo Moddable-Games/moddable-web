@@ -37,7 +37,7 @@ While Hexmaps powers our spatial games, [MCE](/developers/engine/) powers everyt
 [Dungeon Chess](/mods/dungeon-chess/) is the most extreme consumer. Four factions, 24 units, terrain hazards, special abilities, and AI opponents, all running on the same engine as Fischer Random and Atomic Chess. It needed everything: custom rendering, terrain, capture interception, multi-step turns. The engine had to become a platform, not a library.
 
 <figure>
-  <a href="https://chess.moddable.games" target="_blank" rel="noopener"><img src="/img/news/the-infrastructure-behind-the-games.jpg" alt="Dungeon Chess board running on the Moddable Chess Engine" loading="lazy"></a>
+  <a href="https://engine.moddable.games/play/?family=chess" target="_blank" rel="noopener"><img src="/img/news/the-infrastructure-behind-the-games.jpg" alt="Dungeon Chess board running on the Moddable Chess Engine" loading="lazy"></a>
   <figcaption>Dungeon Chess: four factions, 24 units, and AI on one shared engine.</figcaption>
 </figure>
 
@@ -51,10 +51,10 @@ It already ships rulebooks for [Nukes](/games/nukes/), [Hyper Imperium](/mods/hy
 
 The four MCE developer guides demonstrate different categories of extensibility:
 
-1. **[Orda](https://chess.moddable.games/docs/guide-orda.html)** — separate move logic from capture logic
-2. **[Crazyhouse](https://chess.moddable.games/docs/guide-crazyhouse.html)** — moves from hand, not board (hand management)
-3. **[Poison](https://chess.moddable.games/docs/guide-poison.html)** — state on tiles, not pieces (timed effects)
-4. **[Dungeon Chess](https://chess.moddable.games/docs/guide-dungeon-chess.html)** — all of the above plus terrain and interception
+1. **[Orda](https://engine.moddable.games/docs/chess.html)** — separate move logic from capture logic
+2. **[Crazyhouse](https://engine.moddable.games/docs/chess.html)** — moves from hand, not board (hand management)
+3. **[Poison](https://engine.moddable.games/docs/chess.html)** — state on tiles, not pieces (timed effects)
+4. **[Dungeon Chess](https://engine.moddable.games/docs/chess.html)** — all of the above plus terrain and interception
 
 Together they proved that one engine can host everything from a five-line rule tweak to a complete standalone game. The same principle drives Hexmaps: Nukes needs combat mechanics on hexes while Talisman needs encounter draws, but both share coordinate math, rendering, and generation.
 

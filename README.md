@@ -167,6 +167,9 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-12-15
+- The chess page's Play and Docs buttons, its GitHub link and the chess links in four news articles now open the engine (`engine.moddable.games/play/?family=chess`, chess docs) instead of the retired chess.moddable.games, which now redirects there; the stale MCE version stat is replaced by the live family count
+
 #### 2026-12-08
 - ForgeHorde page at `/forgehorde/`, listed in the Developers menu and as a card on the Developers page: what it makes (pictures, music and voices, video), its Design, Video, Audio and Sprite editors with screenshots, and links to forge.moddable.games and the MIT-licensed repository
 - Heroes with a side graphic keep their buttons aligned with the text instead of centred
