@@ -107,6 +107,7 @@
         { "label": "Tools API", "href": "/developers/api/" },
         { "label": "Examples", "href": "/developers/examples/" },
         { "label": "Live Server", "href": "https://tools.moddable.games/" },
+        { "label": "ForgeHorde", "href": "/forgehorde/" },
         { "label": "GitHub", "href": "https://github.com/Moddable-Games" }
       ]
     },
