@@ -151,7 +151,16 @@
 }
 
 .play-board.is-ready::before { content: none; }
-.play-board iframe { position: relative; }
+.play-board__frame { position: relative; }
+
+/* A board still loading sits over the current one, unseen, until it is ready. */
+.play-board__frame.is-loading {
+  position: absolute;
+  inset: 0;
+  /* Not visibility or display: a hidden lazy iframe may never load. */
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* Beyond the board */
 .play-more .dev-landing__grid { grid-template-columns: repeat(4, 1fr); }

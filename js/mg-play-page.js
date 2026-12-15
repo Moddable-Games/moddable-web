@@ -65,17 +65,29 @@ function opponent() {
 }
 
 // The engine's embed can change variant in place but not family, so a new
-// family loads a fresh board carrying the current choices.
+// family loads a fresh board carrying the current choices. The new board
+// loads out of sight on top of the old one and replaces it once it reports
+// ready, so a change of game never shows a half-loaded page.
 let embed
 function mountBoard() {
-  boardWrap.classList.remove('is-ready')
   statusLine.textContent = ''
-  embed = tools.embed.play(boardWrap, {
+  // A board still loading from an earlier choice is no longer wanted.
+  boardWrap.querySelectorAll('.play-board__frame.is-loading').forEach(stale => stale.remove())
+  const frame = document.createElement('div')
+  frame.className = 'play-board__frame is-loading'
+  boardWrap.append(frame)
+  const next = tools.embed.play(frame, {
     params: { family, variant, difficulty: difficultySelect.value, opponent: opponent() },
     title: 'Moddable.Games board',
     height: 620,
-    onReady: () => boardWrap.classList.add('is-ready'),
+    onReady: () => {
+      if (embed !== next) return
+      boardWrap.querySelectorAll('.play-board__frame').forEach(old => { if (old !== frame) old.remove() })
+      frame.classList.remove('is-loading')
+      boardWrap.classList.add('is-ready')
+    },
   })
+  embed = next
 }
 mountBoard()
 

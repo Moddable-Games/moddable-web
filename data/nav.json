@@ -9,11 +9,6 @@
   },
   "items": [
     {
-      "id": "Play",
-      "href": "/play/",
-      "accent": "#1a6dc4"
-    },
-    {
       "id": "Mods",
       "href": "/mods/",
       "accent": "#e63232",
@@ -59,6 +54,11 @@
         { "label": "Live Server", "href": "https://tools.moddable.games/", "external": true },
         { "label": "ForgeHorde", "href": "/forgehorde/" }
       ]
+    },
+    {
+      "id": "Play",
+      "href": "/play/",
+      "accent": "#1a6dc4"
     },
     {
       "id": "About",
