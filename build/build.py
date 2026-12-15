@@ -87,7 +87,9 @@ def refresh_counts():
         'chess_puzzles': engine.get('puzzles'),
         'chess_variants': engine.get('playableByFamily', {}).get('chess'),
         'games_count': rules_games.get('total'),
-        'rules_variants': rules_content.get('variants'),
+        # The rules site's own headline count: rule variants plus the games
+        # built on shared components, so every site shows the same number.
+        'rules_variants': rules_content.get('variantsAndGames') or rules_content.get('variants'),
         'rules_families': rules_games.get('total'),
         'rpg_systems': rules_data.get('rpgSystems'),
         'oracle_tables': rules_data.get('oracleTables'),
