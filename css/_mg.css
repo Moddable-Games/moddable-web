@@ -187,6 +187,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .mg-btn--dark { --btn-bg: #14161c; --btn-fg: #fff; --btn-border: none; --btn-hover-bg: #2a2d36; }
 .mg-btn--blue { --btn-bg: #0c4f8d; --btn-fg: #fff; --btn-border: none; --btn-hover-bg: #1a6bb5; }
 .mg-btn--green { --btn-bg: #3a9928; --btn-fg: #fff; --btn-border: none; --btn-hover-bg: #4ab835; }
+/* Play's cyan, in the darker shade that keeps white text readable. */
+.mg-btn--play { --btn-bg: #0e7490; --btn-fg: #fff; --btn-border: none; --btn-hover-bg: #0b5f76; }
 .mg-btn--red { --btn-bg: #d11a1a; --btn-fg: #fff; --btn-border: none; --btn-hover-bg: #e83333; }
 .mg-btn--outline-dark { --btn-bg: transparent; --btn-fg: #fff; --btn-border: 1px solid rgba(255,255,255,0.35); --btn-hover-bg: rgba(255,255,255,0.1); }
 .mg-btn--outline-light { --btn-bg: transparent; --btn-fg: #14161c; --btn-border: 1px solid #c3c5cc; --btn-hover-bg: rgba(0,0,0,0.04); }
@@ -348,6 +350,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .mg-eyebrow--blue { color: var(--mg-blue); }
 .mg-eyebrow--red { color: var(--mg-red); }
 .mg-eyebrow--purple { color: #8b5cf6; }
+.mg-eyebrow--cyan { color: #0e7490; }
 .mg-eyebrow--glow { color: var(--mg-cosmic-glow); text-shadow: 0 0 12px rgba(111,181,255,0.5); }
 .mg-heading-xl { font-family: var(--mg-font-display); font-weight: 600; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; color: var(--mg-ink); margin: 0 0 48px; text-wrap: balance; }
 .mg-heading-xl--light { color: #fff; }
