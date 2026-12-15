@@ -143,6 +143,12 @@
     "url": "https://moddable.games/forgehorde/",
     "image": "https://moddable.games/img/og/forgehorde.jpg"
   },
+  "play": {
+    "title": "Play",
+    "description": "Play {{counts.engine_variants}} board game variants across {{counts.engine_families}} families in your browser: chess, draughts, go, shogi, mancala, backgammon and more. No account needed.",
+    "url": "https://moddable.games/play/",
+    "image": "https://moddable.games/img/og/default.png"
+  },
   "404": {
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist.",

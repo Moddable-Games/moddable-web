@@ -1,0 +1,116 @@
+import { tools } from './mg-tools-common.js'
+
+// The play page: a branded rail of choices beside the engine's board, which
+// runs in an iframe through the Tools SDK. The page address carries the game
+// (?family=chess&variant=almost-chess) so a link, or a redirect from an older
+// site, opens the board it names.
+
+const RULES_SITE = 'https://rules.moddable.games'
+
+const familySelect = document.getElementById('play-family')
+const variantSelect = document.getElementById('play-variant')
+const difficultySelect = document.getElementById('play-difficulty')
+const difficultyGroup = document.getElementById('play-difficulty-group')
+const statusLine = document.getElementById('play-status')
+const rulesLink = document.getElementById('play-rules')
+const boardWrap = document.getElementById('play-board')
+
+const params = new URLSearchParams(location.search)
+let family = params.get('family') || 'chess'
+let variant = params.get('variant') || 'standard'
+
+function labelFor(slug) {
+  return slug
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[-_]/g, ' ')
+    .replace(/^\w/, c => c.toUpperCase())
+}
+
+function fillSelect(select, options, selected) {
+  select.replaceChildren(...options.map(({ value, label }) => {
+    const option = document.createElement('option')
+    option.value = value
+    option.textContent = label
+    option.selected = value === selected
+    return option
+  }))
+  select.disabled = false
+}
+
+// Keep the address in step with the board, so it can be copied and shared.
+function rememberChoice() {
+  const next = new URLSearchParams()
+  next.set('family', family)
+  if (variant !== 'standard') next.set('variant', variant)
+  history.replaceState(null, '', `${location.pathname}?${next}`)
+  rulesLink.href = `${RULES_SITE}/${encodeURIComponent(family)}/variants/${encodeURIComponent(variant)}/`
+}
+
+const embed = tools.embed.play(boardWrap, {
+  params: { family, variant, difficulty: difficultySelect.value },
+  title: 'Moddable.Games board',
+  height: 620,
+  onReady: () => boardWrap.classList.add('is-ready'),
+})
+
+async function loadVariants() {
+  const result = await tools.play.listVariants({ family })
+  const variants = (result.result || result).variants || []
+  if (!variants.some(v => (v.slug || v.name) === variant)) variant = variants[0]?.slug || 'standard'
+  fillSelect(variantSelect, variants.map(v => {
+    const value = v.slug || v.name
+    return { value, label: v.label || labelFor(value) }
+  }), variant)
+}
+
+async function loadFamilies() {
+  const result = await tools.play.listFamilies()
+  const families = (result.result || result).families || []
+  if (!families.some(f => f.name === family)) family = 'chess'
+  fillSelect(familySelect, families.map(f => ({
+    value: f.name,
+    label: `${f.label} (${f.variants})`,
+  })), family)
+  await loadVariants()
+  rememberChoice()
+}
+
+familySelect.addEventListener('change', async () => {
+  family = familySelect.value
+  variant = 'standard'
+  await loadVariants()
+  embed.setFamily(family)
+  embed.setVariant(variant)
+  rememberChoice()
+})
+
+variantSelect.addEventListener('change', () => {
+  variant = variantSelect.value
+  embed.setVariant(variant)
+  rememberChoice()
+})
+
+difficultySelect.addEventListener('change', () => embed.setDifficulty(difficultySelect.value))
+
+document.querySelectorAll('input[name="opponent"]').forEach(input => {
+  input.addEventListener('change', () => {
+    embed.send('game:setOpponent', { opponent: input.value })
+    difficultyGroup.hidden = input.value !== 'ai'
+  })
+})
+
+document.getElementById('play-new').addEventListener('click', () => embed.newGame())
+document.getElementById('play-undo').addEventListener('click', () => embed.undo())
+document.getElementById('play-flip').addEventListener('click', () => embed.flip())
+
+// The board reports whose turn it is and how a game ended.
+window.addEventListener('message', event => {
+  const data = event.data
+  if (!data || data.type !== 'game:status' || typeof data.text !== 'string') return
+  statusLine.textContent = data.text
+  statusLine.classList.toggle('is-over', Boolean(data.gameOver))
+})
+
+loadFamilies().catch(() => {
+  statusLine.textContent = 'The game list could not load. The board still plays chess; refresh to try again.'
+})

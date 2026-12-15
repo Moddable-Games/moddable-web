@@ -1,0 +1,60 @@
+{{>_head}}
+{{>_navbar}}
+{{>_hero}}
+
+<div id="main-content">
+<section class="play-table" aria-label="Game table">
+  <div class="play-table__inner">
+    <form class="play-rail" id="play-rail">
+      <div class="play-rail__group">
+        <label class="play-rail__label" for="play-family">{{labels.game}}</label>
+        <select class="play-rail__select" id="play-family" disabled></select>
+      </div>
+      <div class="play-rail__group">
+        <label class="play-rail__label" for="play-variant">{{labels.variant}}</label>
+        <select class="play-rail__select" id="play-variant" disabled></select>
+      </div>
+      <div class="play-rail__group">
+        <span class="play-rail__label" id="play-opponent-label">{{labels.opponent}}</span>
+        <div class="play-rail__toggle" role="radiogroup" aria-labelledby="play-opponent-label">
+          <label class="play-rail__choice"><input type="radio" name="opponent" value="ai" checked><span>Computer</span></label>
+          <label class="play-rail__choice"><input type="radio" name="opponent" value="human"><span>Same screen</span></label>
+        </div>
+      </div>
+      <div class="play-rail__group" id="play-difficulty-group">
+        <label class="play-rail__label" for="play-difficulty">{{labels.difficulty}}</label>
+        <select class="play-rail__select" id="play-difficulty">
+          <option value="beginner">Beginner</option>
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+      <div class="play-rail__actions">
+        <button type="button" class="mg-btn mg-btn--green play-rail__btn" id="play-new">{{labels.new_game}}</button>
+        <button type="button" class="play-rail__btn play-rail__btn--quiet" id="play-undo">{{labels.undo}}</button>
+        <button type="button" class="play-rail__btn play-rail__btn--quiet" id="play-flip">{{labels.flip}}</button>
+      </div>
+      <p class="play-rail__status" id="play-status" aria-live="polite"></p>
+      <a class="play-rail__rules" id="play-rules" href="https://rules.moddable.games/" target="_blank" rel="noopener">{{labels.rules}}</a>
+    </form>
+    <div class="play-board" id="play-board" data-loading="{{labels.loading}}"></div>
+  </div>
+</section>
+
+<section class="play-more mg-section--tight mg-section--light">
+  <div class="mg-container">
+    {{#each sections}}
+    {{#if eyebrow}}<div class="mg-eyebrow mg-eyebrow--{{eyebrow_color}}">{{eyebrow}}</div>{{/if}}
+    {{#if heading}}<h2 class="mg-heading-lg">{{heading}}</h2>{{/if}}
+    {{>_section-cards}}
+    {{/each}}
+  </div>
+</section>
+</div>
+
+{{#each js_files}}
+<script type="module" src="/js/{{this}}?v={{version}}"></script>
+{{/each}}
+{{>_foot}}

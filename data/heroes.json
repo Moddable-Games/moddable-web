@@ -211,6 +211,14 @@
     "feature": "svg",
     "feature_src": "/img/hero/feature-forgehorde.svg"
   },
+  "play": {
+    "section": "tools",
+    "tier": 2,
+    "hexColor": "green",
+    "eyebrow": "PLAY",
+    "title": "{{counts.engine_variants}} games, one table",
+    "lede": "Chess and its {{counts.chess_variants}} variants, draughts, go, shogi, mancala, backgammon and more. Pick a game and play the computer in your browser. No account needed."
+  },
   "404": {
     "section": "about",
     "tier": 2,

@@ -65,6 +65,12 @@
     "nav_active": "Developers",
     "css_files": ["developers", "cards", "press"]
   },
+  "play": {
+    "template": "play",
+    "output": "play/index.html",
+    "nav_active": "Tools",
+    "css_files": ["cards", "developers", "play"]
+  },
   "404": {
     "template": "page",
     "output": "404.html",

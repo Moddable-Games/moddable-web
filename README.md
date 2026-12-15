@@ -168,6 +168,7 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-15
+- Play page (`/play/`, in review): every engine family and variant against the computer in the site's own design, with the board from the engine embed, a link to each variant's rules, and routes on to rooms, embeds, the MCP tools and the engine. The address carries the game (`?family=chess&variant=almost-chess`)
 - The chess page's Play and Docs buttons, its GitHub link and the chess links in four news articles now open the engine (`engine.moddable.games/play/?family=chess`, chess docs) instead of the retired chess.moddable.games, which now redirects there; the stale MCE version stat is replaced by the live family count
 
 #### 2026-12-08

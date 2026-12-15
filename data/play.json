@@ -1,0 +1,58 @@
+{
+  "js_files": [
+    "mg-play-page.js"
+  ],
+  "labels": {
+    "game": "Game",
+    "variant": "Variant",
+    "opponent": "Opponent",
+    "difficulty": "Computer strength",
+    "new_game": "New game",
+    "undo": "Undo",
+    "flip": "Flip board",
+    "rules": "Read the rules",
+    "loading": "Setting up the board"
+  },
+  "sections": [
+    {
+      "eyebrow": "BEYOND THIS BOARD",
+      "eyebrow_color": "green",
+      "heading": "Take the game further",
+      "card_style": "destination",
+      "items": [
+        {
+          "stat": "Rooms",
+          "title": "Play a friend",
+          "body": "Open a room, send the seat link and play turn by turn with clocks, from a quick game to one move a day. Players need no account.",
+          "href": "https://tools.moddable.games/play",
+          "accent": "green",
+          "external": true
+        },
+        {
+          "stat": "Embed",
+          "title": "Put a table on your site",
+          "body": "Seat players inside your own pages with one iframe or the SDK, themed to match. Free accounts come with API keys.",
+          "href": "https://tools.moddable.games/account",
+          "accent": "blue",
+          "external": true
+        },
+        {
+          "stat": "{{counts.tool_count}} tools",
+          "title": "Let your AI play",
+          "body": "Connect Claude or any MCP client to list, play, analyse and draw every game here. The same tools answer over plain HTTP.",
+          "href": "https://tools.moddable.games/",
+          "accent": "amber",
+          "external": true
+        },
+        {
+          "stat": "Open source",
+          "title": "The engine underneath",
+          "body": "Every game on this page is a configuration file read by one MIT-licensed engine. Read the docs or add a variant of your own.",
+          "href": "https://engine.moddable.games/",
+          "accent": "red",
+          "external": true
+        }
+      ]
+    }
+  ]
+}

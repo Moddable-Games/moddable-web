@@ -1,0 +1,175 @@
+/* Play page: a rail of choices beside the engine's board. */
+
+.play-table {
+  background: var(--mg-canvas-light);
+  padding: 48px 32px 72px;
+}
+
+.play-table__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Rail */
+.play-rail {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 16px;
+}
+
+.play-rail__group { display: flex; flex-direction: column; gap: 8px; }
+.play-rail__group[hidden] { display: none; }
+
+.play-rail__label {
+  font-family: var(--mg-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+
+.play-rail__select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 10px;
+  background: var(--mg-canvas-light);
+  font-family: var(--mg-font-body);
+  font-size: 15px;
+  color: var(--mg-ink);
+  cursor: pointer;
+}
+
+.play-rail__select:disabled { color: var(--mg-stone); cursor: progress; }
+
+.play-rail__select:focus-visible,
+.play-rail__btn:focus-visible,
+.play-rail__rules:focus-visible,
+.play-rail__choice input:focus-visible + span {
+  outline: 2px solid var(--mg-green);
+  outline-offset: 2px;
+}
+
+.play-rail__toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: var(--mg-canvas-light);
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 10px;
+}
+
+.play-rail__choice { position: relative; cursor: pointer; }
+.play-rail__choice input { position: absolute; opacity: 0; }
+
+.play-rail__choice span {
+  display: block;
+  padding: 8px 6px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--mg-mute);
+}
+
+.play-rail__choice input:checked + span {
+  background: var(--mg-ink);
+  color: #fff;
+}
+
+.play-rail__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--mg-hairline-light);
+  padding-top: 20px;
+}
+
+.play-rail__actions .mg-btn { grid-column: 1 / -1; justify-content: center; }
+
+.play-rail__btn--quiet {
+  height: 40px;
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--mg-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mg-ink);
+  cursor: pointer;
+}
+
+.play-rail__btn--quiet:hover { border-color: var(--mg-ink); }
+
+.play-rail__status {
+  min-height: 1.5em;
+  font-family: var(--mg-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+
+.play-rail__status:empty { display: none; }
+.play-rail__status.is-over { color: var(--mg-green); }
+
+.play-rail__rules {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mg-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Board */
+.play-board {
+  position: relative;
+  min-height: 620px;
+  background: #fff;
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.play-board::before {
+  content: attr(data-loading);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: var(--mg-stone);
+  pointer-events: none;
+}
+
+.play-board.is-ready::before { content: none; }
+.play-board iframe { position: relative; }
+
+/* Beyond the board */
+.play-more .dev-landing__grid { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1100px) {
+  .play-more .dev-landing__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .play-table { padding: 24px 16px 48px; }
+  .play-table__inner { grid-template-columns: 1fr; gap: 16px; }
+  .play-rail { position: static; order: 2; }
+  .play-board { order: 1; min-height: 0; }
+  /* The SDK sizes the frame for a desktop board; a phone's board is about
+     as tall as the screen is wide. */
+  .play-board iframe { height: calc(100vw + 24px) !important; }
+}
+
+@media (max-width: 600px) {
+  .play-more .dev-landing__grid { grid-template-columns: 1fr; }
+}
