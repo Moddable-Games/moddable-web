@@ -110,17 +110,6 @@
 
 .play-rail__btn--quiet:hover { border-color: var(--mg-ink); }
 
-.play-rail__status {
-  min-height: 1.5em;
-  font-family: var(--mg-font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--mg-ink);
-}
-
-.play-rail__status:empty { display: none; }
-.play-rail__status.is-over { color: #0e7490; }
-
 .play-rail__extras {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -167,34 +156,36 @@ a.play-rail__btn--quiet {
   pointer-events: none;
 }
 
-/* Fullscreen: only the table, nothing else on the page. The browser's own
-   fullscreen where it has one; otherwise (iPhone Safari) the panel covers
-   the window. */
-.play-board:fullscreen,
-.play-board.is-expanded {
-  border: 0;
-  border-radius: 0;
-  background: var(--mg-canvas-light);
-}
-
-.play-board.is-expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-}
-
-.play-board:fullscreen .play-board__frame,
-.play-board.is-expanded .play-board__frame { height: 100%; }
-
-.play-board:fullscreen iframe,
-.play-board.is-expanded iframe { height: 100% !important; }
-
-.play-board__exit {
-  display: none;
-  position: absolute;
-  top: 16px;
-  right: 16px;
+/* The bar across the top of the board: which game, whose move, and how it
+   ended. It belongs to the board, so it stays with it in fullscreen. */
+.play-board__bar {
+  position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 12px 8px 20px;
+  border-bottom: 1px solid var(--mg-hairline-light);
+  background: #fff;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.play-board__game {
+  font-family: var(--mg-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+
+.play-board__status {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mg-mute);
+}
+
+.play-board__btn {
   height: 40px;
   padding: 0 16px;
   border: 1px solid var(--mg-hairline-light);
@@ -207,8 +198,57 @@ a.play-rail__btn--quiet {
   cursor: pointer;
 }
 
+.play-board__btn:hover { border-color: var(--mg-ink); }
+.play-board__again[hidden] { display: none; }
+
+/* Game over: the bar turns Play's cyan and says how it ended, loud enough
+   that a finished game never looks like a frozen one. */
+.play-board__bar.is-over {
+  background: #0e7490;
+  border-bottom-color: #0e7490;
+}
+
+.play-board__bar.is-over .play-board__game { color: rgba(255,255,255,0.8); }
+
+.play-board__bar.is-over .play-board__status {
+  font-family: var(--mg-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.play-board__bar.is-over .play-board__btn { border-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-board__bar { transition: none; }
+}
+
+.play-board__exit { display: none; }
 .play-board:fullscreen .play-board__exit,
 .play-board.is-expanded .play-board__exit { display: block; }
+
+/* Fullscreen: only the board and its bar. The browser's own fullscreen where
+   it has one; otherwise (iPhone Safari) the panel covers the window. */
+.play-board:fullscreen,
+.play-board.is-expanded {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: var(--mg-canvas-light);
+}
+
+.play-board.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.play-board:fullscreen .play-board__frame,
+.play-board.is-expanded .play-board__frame { flex: 1; min-height: 0; }
+
+.play-board:fullscreen iframe,
+.play-board.is-expanded iframe { height: 100% !important; }
 
 /* Beyond the board */
 .play-more .dev-landing__grid { grid-template-columns: repeat(4, 1fr); }
@@ -222,6 +262,8 @@ a.play-rail__btn--quiet {
   .play-table__inner { grid-template-columns: 1fr; gap: 16px; }
   .play-rail { position: static; order: 2; }
   .play-board { order: 1; min-height: 0; }
+  .play-board__bar { flex-wrap: wrap; gap: 8px 12px; padding-left: 16px; }
+  .play-board__game { font-size: 16px; }
   /* The SDK sizes the frame for a desktop board; a phone's board is about
      as tall as the screen is wide. */
   .play-board iframe { height: calc(100vw + 24px) !important; }

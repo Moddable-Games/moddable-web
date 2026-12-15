@@ -12,6 +12,9 @@ const variantSelect = document.getElementById('play-variant')
 const difficultySelect = document.getElementById('play-difficulty')
 const difficultyGroup = document.getElementById('play-difficulty-group')
 const statusLine = document.getElementById('play-status')
+const statusBar = document.getElementById('play-bar')
+const gameName = document.getElementById('play-game-name')
+const againButton = document.getElementById('play-again')
 const rulesLink = document.getElementById('play-rules')
 const boardWrap = document.getElementById('play-board')
 
@@ -58,6 +61,20 @@ function rememberChoice() {
   if (variant !== 'standard') next.set('variant', variant)
   history.replaceState(null, '', `${location.pathname}?${next}`)
   rulesLink.href = `${RULES_SITE}/${encodeURIComponent(family)}/variants/${encodeURIComponent(variant)}/`
+  gameName.textContent = variantSelect.selectedOptions[0]?.textContent || labelFor(variant)
+}
+
+// The bar on the board says whose move it is; when a game ends it changes
+// colour, gives the result and offers the next game.
+function showStatus(text, gameOver) {
+  statusLine.textContent = text
+  statusBar.classList.toggle('is-over', gameOver)
+  againButton.hidden = !gameOver
+}
+
+function newGame() {
+  showStatus('', false)
+  embed.newGame()
 }
 
 function opponent() {
@@ -70,7 +87,7 @@ function opponent() {
 // ready, so a change of game never shows a half-loaded page.
 let embed
 function mountBoard() {
-  statusLine.textContent = ''
+  showStatus('', false)
   // A board still loading from an earlier choice is no longer wanted.
   boardWrap.querySelectorAll('.play-board__frame.is-loading').forEach(stale => stale.remove())
   const frame = document.createElement('div')
@@ -159,7 +176,8 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && boardWrap.classList.contains('is-expanded')) boardWrap.classList.remove('is-expanded')
 })
 
-document.getElementById('play-new').addEventListener('click', () => embed.newGame())
+document.getElementById('play-new').addEventListener('click', newGame)
+againButton.addEventListener('click', newGame)
 document.getElementById('play-undo').addEventListener('click', () => embed.undo())
 document.getElementById('play-flip').addEventListener('click', () => embed.flip())
 
@@ -167,8 +185,7 @@ document.getElementById('play-flip').addEventListener('click', () => embed.flip(
 window.addEventListener('message', event => {
   const data = event.data
   if (!data || data.type !== 'game:status' || typeof data.text !== 'string') return
-  statusLine.textContent = data.text
-  statusLine.classList.toggle('is-over', Boolean(data.gameOver))
+  showStatus(data.text, Boolean(data.gameOver))
 })
 
 loadFamilies().catch(() => {
