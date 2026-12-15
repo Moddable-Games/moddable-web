@@ -68,7 +68,7 @@
   "play": {
     "template": "play",
     "output": "play/index.html",
-    "nav_active": "Tools",
+    "nav_active": "Play",
     "css_files": ["cards", "developers", "play"]
   },
   "404": {

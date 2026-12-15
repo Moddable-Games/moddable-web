@@ -9,6 +9,11 @@
   },
   "items": [
     {
+      "id": "Play",
+      "href": "/play/",
+      "accent": "#1a6dc4"
+    },
+    {
       "id": "Mods",
       "href": "/mods/",
       "accent": "#e63232",
@@ -34,7 +39,6 @@
       "href": "/tools/",
       "accent": "#3a9928",
       "children": [
-        { "label": "Play", "href": "/play/" },
         { "label": "Twilight", "href": "/tools/ti/" },
         { "label": "Talisman", "href": "/tools/talisman/" },
         { "label": "Nukes", "href": "/tools/nukes/" },
