@@ -168,6 +168,7 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-15
+- Play page: Rules and Fullscreen buttons side by side in the sidebar; Fullscreen shows only the table (the browser's own fullscreen, or a full-window panel where a browser has none), with an exit button and Esc
 - Play has its own colour, cyan, shared by its nav highlight, hero, eyebrow and New game button, and a full top-level hero like its neighbours: left-aligned two-line title with "games" in cyan and an animated board on the right
 - Play sits between Developers and About in the main nav
 - Play page: a new game loads out of sight and replaces the current board when it is ready, so switching never shows a half-loaded page

@@ -37,9 +37,14 @@
         <button type="button" class="play-rail__btn play-rail__btn--quiet" id="play-flip">{{labels.flip}}</button>
       </div>
       <p class="play-rail__status" id="play-status" aria-live="polite"></p>
-      <a class="play-rail__rules" id="play-rules" href="https://rules.moddable.games/" target="_blank" rel="noopener">{{labels.rules}}</a>
+      <div class="play-rail__extras">
+        <a class="play-rail__btn play-rail__btn--quiet" id="play-rules" href="https://rules.moddable.games/" target="_blank" rel="noopener">{{labels.rules}}</a>
+        <button type="button" class="play-rail__btn play-rail__btn--quiet" id="play-fullscreen">{{labels.fullscreen}}</button>
+      </div>
     </form>
-    <div class="play-board" id="play-board" data-loading="{{labels.loading}}"></div>
+    <div class="play-board" id="play-board" data-loading="{{labels.loading}}">
+      <button type="button" class="play-board__exit" id="play-exit">{{labels.exit_fullscreen}}</button>
+    </div>
   </div>
 </section>
 

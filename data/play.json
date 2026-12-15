@@ -10,7 +10,9 @@
     "new_game": "New game",
     "undo": "Undo",
     "flip": "Flip board",
-    "rules": "Read the rules",
+    "rules": "Rules",
+    "fullscreen": "Fullscreen",
+    "exit_fullscreen": "Exit fullscreen",
     "loading": "Setting up the board"
   },
   "sections": [

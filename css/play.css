@@ -53,7 +53,7 @@
 
 .play-rail__select:focus-visible,
 .play-rail__btn:focus-visible,
-.play-rail__rules:focus-visible,
+.play-board__exit:focus-visible,
 .play-rail__choice input:focus-visible + span {
   outline: 2px solid #0e7490;
   outline-offset: 2px;
@@ -121,12 +121,17 @@
 .play-rail__status:empty { display: none; }
 .play-rail__status.is-over { color: #0e7490; }
 
-.play-rail__rules {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mg-blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.play-rail__extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* The rules link sits in the row as a button, so it needs a button's box. */
+a.play-rail__btn--quiet {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
 }
 
 /* Board */
@@ -161,6 +166,49 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* Fullscreen: only the table, nothing else on the page. The browser's own
+   fullscreen where it has one; otherwise (iPhone Safari) the panel covers
+   the window. */
+.play-board:fullscreen,
+.play-board.is-expanded {
+  border: 0;
+  border-radius: 0;
+  background: var(--mg-canvas-light);
+}
+
+.play-board.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.play-board:fullscreen .play-board__frame,
+.play-board.is-expanded .play-board__frame { height: 100%; }
+
+.play-board:fullscreen iframe,
+.play-board.is-expanded iframe { height: 100% !important; }
+
+.play-board__exit {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--mg-hairline-light);
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--mg-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mg-ink);
+  cursor: pointer;
+}
+
+.play-board:fullscreen .play-board__exit,
+.play-board.is-expanded .play-board__exit { display: block; }
 
 /* Beyond the board */
 .play-more .dev-landing__grid { grid-template-columns: repeat(4, 1fr); }

@@ -137,6 +137,28 @@ document.querySelectorAll('input[name="opponent"]').forEach(input => {
   })
 })
 
+// Fullscreen shows only the table. Browsers without element fullscreen
+// (iPhone Safari) get the panel stretched over the window instead.
+const exitButton = document.getElementById('play-exit')
+
+document.getElementById('play-fullscreen').addEventListener('click', () => {
+  if (boardWrap.requestFullscreen) {
+    boardWrap.requestFullscreen().catch(() => boardWrap.classList.add('is-expanded'))
+  } else {
+    boardWrap.classList.add('is-expanded')
+  }
+  exitButton.focus()
+})
+
+exitButton.addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen()
+  boardWrap.classList.remove('is-expanded')
+})
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && boardWrap.classList.contains('is-expanded')) boardWrap.classList.remove('is-expanded')
+})
+
 document.getElementById('play-new').addEventListener('click', () => embed.newGame())
 document.getElementById('play-undo').addEventListener('click', () => embed.undo())
 document.getElementById('play-flip').addEventListener('click', () => embed.flip())
