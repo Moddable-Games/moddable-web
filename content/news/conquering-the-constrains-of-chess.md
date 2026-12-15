@@ -12,10 +12,10 @@ All three share constraints. They only support two players, have static boards, 
 
 Chess's opening theory is so deeply mapped that grandmasters routinely play 15-20 moves from memory before original thought begins. The fixed 8x8 grid with identical starting positions means the game's possibility space, while enormous, is increasingly charted. Computers solved this before most of us were born.
 
-The game has become, in large part, a game of memorization rather than strategy. That is not a criticism of chess. It is an observation about what happens to any game played on the same board a billion times. Even with 70+ [variants](https://engine.moddable.games/play/?family=chess):
+The game has become, in large part, a game of memorization rather than strategy. That is not a criticism of chess. It is an observation about what happens to any game played on the same board a billion times. Even with 70+ [variants](/play/?family=chess):
 
 <figure>
-  <a href="https://engine.moddable.games/play/?family=chess" target="_blank" rel="noopener"><img src="/img/engine-chess-screenshot.png" alt="Moddable Chess Engine showing Grand Chess variant on a 10x10 board" loading="lazy"></a>
+  <a href="/play/?family=chess"><img src="/img/engine-chess-screenshot.png" alt="Moddable Chess Engine showing Grand Chess variant on a 10x10 board" loading="lazy"></a>
   <figcaption>70+ variants on one engine. What if you changed everything else?</figcaption>
 </figure>
 

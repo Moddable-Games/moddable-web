@@ -37,7 +37,7 @@ While Hexmaps powers our spatial games, [MCE](/developers/engine/) powers everyt
 [Dungeon Chess](/mods/dungeon-chess/) is the most extreme consumer. Four factions, 24 units, terrain hazards, special abilities, and AI opponents, all running on the same engine as Fischer Random and Atomic Chess. It needed everything: custom rendering, terrain, capture interception, multi-step turns. The engine had to become a platform, not a library.
 
 <figure>
-  <a href="https://engine.moddable.games/play/?family=chess" target="_blank" rel="noopener"><img src="/img/news/the-infrastructure-behind-the-games.jpg" alt="Dungeon Chess board running on the Moddable Chess Engine" loading="lazy"></a>
+  <a href="/play/?family=chess"><img src="/img/news/the-infrastructure-behind-the-games.jpg" alt="Dungeon Chess board running on the Moddable Chess Engine" loading="lazy"></a>
   <figcaption>Dungeon Chess: four factions, 24 units, and AI on one shared engine.</figcaption>
 </figure>
 

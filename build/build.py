@@ -1356,6 +1356,7 @@ def generate_search_index(mods, games, tools_pages, details_raw, news_items):
         ('Developers', 'Engine, Tools API, build examples', '/developers/'),
         ('Tools API', 'AI-callable tools via MCP or REST', '/developers/api/'),
         ('ForgeHorde', 'Open-source studio for pictures, audio and video, made with open models on your own machine', '/forgehorde/'),
+        ('Play', 'Play every Moddable engine game in your browser: chess variants, draughts, go, shogi, mancala, backgammon and more', '/play/'),
         ('Community', 'Join the Discord — designers, playtesters, rule-tinkerers', '/community/'),
         ('Subscribe', 'Crowdfunding updates, playtest invites, game launches', '/subscribe/'),
         ('Submit a Mod', 'Share your homebrew with the community', '/submit/'),
@@ -1402,6 +1403,7 @@ def generate_discovery_files(data, news_items, mods, team_members, tools_pages, 
     urls.append(('https://moddable.games/developers/api/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/developers/examples/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/forgehorde/', 'monthly', '0.8'))
+    urls.append(('https://moddable.games/play/', 'weekly', '0.9'))
 
     # Static pages
     urls.append(('https://moddable.games/about/', 'monthly', '0.7'))
