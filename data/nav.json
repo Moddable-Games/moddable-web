@@ -92,6 +92,7 @@
       "title": "Games",
       "href": "/games/",
       "links": [
+        { "label": "Play", "href": "/play/" },
         { "label": "Endless Skies", "href": "/games/endless-skies/" },
         { "label": "Planet Mongo", "href": "/games/planet-mongo/" },
         { "label": "Nukes", "href": "/games/nukes/" },
@@ -113,7 +114,6 @@
       "title": "Tools",
       "href": "/tools/",
       "links": [
-        { "label": "Play", "href": "/play/" },
         { "label": "Twilight", "href": "/tools/ti/" },
         { "label": "Talisman", "href": "/tools/talisman/" },
         { "label": "Nukes", "href": "/tools/nukes/" },
