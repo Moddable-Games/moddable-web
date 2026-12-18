@@ -179,7 +179,7 @@
   "oracles": {
     "slug": "oracles",
     "title": "Oracles",
-    "css_files": ["tools", "tools-oracles"],
+    "css_files": ["tools", "tools-oracles", "cards", "community", "developers"],
     "js_files": ["mg-tools-oracle-page.js"],
     "jumpnav": [],
     "tools": [],
@@ -190,6 +190,32 @@
     "tabs_id": "oracle-tabs",
     "panel_class": "oracle-panel",
     "panel_id": "oracle-panel",
-    "body_width": "wide"
+    "body_width": "wide",
+    "sections": [
+      {
+        "type": "cards",
+        "card_style": "destination",
+        "source": "rpg-hubs",
+        "eyebrow": "RPG LIBRARY",
+        "eyebrow_color": "green",
+        "heading": "{{counts.rpg_systems}} RPG systems, free to read on the rules site",
+        "oracle_label": "oracle tables",
+        "oracle_label_one": "oracle table",
+        "page_label": "rules pages",
+        "page_label_one": "rules page",
+        "accents": ["blue", "red", "green", "amber"]
+      },
+      {
+        "type": "cta",
+        "cta_eyebrow": "GENERATE",
+        "cta_eyebrow_color": "green",
+        "cta_heading": "Characters, maps and tables, rolled live",
+        "cta_body": "The engine's Generate page rolls RPG characters, seeds hex maps for map games and hexcrawls, and runs every reference and oracle table.",
+        "buttons": [
+          { "label": "Open Generate", "href": "https://engine.moddable.games/generate/", "style": "green", "external": true },
+          { "label": "Browse the rules", "href": "https://rules.moddable.games/", "style": "outline-dark", "external": true }
+        ]
+      }
+    ]
   }
 }

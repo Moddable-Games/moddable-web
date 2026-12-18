@@ -438,3 +438,6 @@ input[type=range] { width: 100%; accent-color: #0c4f8d; }
   .res-grid { grid-template-columns: 1fr; }
   .role-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
 }
+
+/* Sections under a tool page's widget (cards, then a call to action) */
+.tools-sections .community-cta { margin-top: 72px; }

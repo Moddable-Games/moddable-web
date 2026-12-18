@@ -65,6 +65,19 @@
 </section>
 {{/if}}
 
+{{#if tool_page.sections}}
+<section class="tools-sections mg-section--tight mg-section--light">
+  <div class="mg-container">
+    {{#each tool_page.sections}}
+    {{#if eyebrow}}<div class="mg-eyebrow mg-eyebrow--{{eyebrow_color}}">{{eyebrow}}</div>{{/if}}
+    {{#if heading}}<h2 class="mg-heading-lg">{{heading}}</h2>{{/if}}
+    {{#if type "cards"}}{{>_section-cards}}{{/if}}
+    {{#if type "cta"}}{{>_section-cta}}{{/if}}
+    {{/each}}
+  </div>
+</section>
+{{/if}}
+
 {{#if tool_page.engine_band}}
 <section class="{{tool_page.engine_band.class}}">
   <div class="{{tool_page.engine_band.class}}__hex"></div>

@@ -1,0 +1,131 @@
+{
+  "generated": "2026-12-17",
+  "hubs": [
+    {
+      "slug": "starforged",
+      "title": "Starforged",
+      "tagline": "A perilous journey through the Forge, guided by moves and oracle tables",
+      "oracles": 262,
+      "pages": 12
+    },
+    {
+      "slug": "pathfinder-1e",
+      "title": "Pathfinder 1st Edition (PFSRD)",
+      "tagline": "Paizo's evolution of the 3.5 System Reference Document, the most complete open ruleset in existence",
+      "oracles": 222,
+      "pages": 346
+    },
+    {
+      "slug": "maze-rats",
+      "title": "Maze Rats",
+      "tagline": "A minimalist toolkit for old-school-style sandbox adventuring",
+      "oracles": 94,
+      "pages": 3
+    },
+    {
+      "slug": "cairn",
+      "title": "Cairn",
+      "tagline": "A classless OSR adventure game about exploring a dark and mysterious Wood",
+      "oracles": 66,
+      "pages": 16
+    },
+    {
+      "slug": "mausritter",
+      "title": "Mausritter",
+      "tagline": "Sword-and-whiskers role-playing: brave mice in a dangerous world",
+      "oracles": 52,
+      "pages": 13
+    },
+    {
+      "slug": "knave",
+      "title": "Knave",
+      "tagline": "A classless OSR rules toolkit for running old-school fantasy adventures",
+      "oracles": 16,
+      "pages": 5
+    },
+    {
+      "slug": "dungeon-world",
+      "title": "Dungeon World",
+      "tagline": "Powered by the Apocalypse fantasy dungeon-crawling, fiction-first play",
+      "oracles": 14,
+      "pages": 25
+    },
+    {
+      "slug": "forged-in-the-dark",
+      "title": "Forged in the Dark",
+      "tagline": "The Blades in the Dark system: dice pools, position and effect, progress clocks and a crew that rises or falls",
+      "oracles": 13,
+      "pages": 34
+    },
+    {
+      "slug": "ironsworn",
+      "title": "Ironsworn",
+      "tagline": "A perilous quest through the Ironlands, guided by vows and oracle tables",
+      "oracles": 6,
+      "pages": 6
+    },
+    {
+      "slug": "srd-35",
+      "title": "3.5 System Reference Document",
+      "tagline": "The 2003 revised System Reference Document: the open fantasy roleplaying rules in full, with psionics, epic and divine rules",
+      "oracles": 0,
+      "pages": 87
+    },
+    {
+      "slug": "basic-fantasy",
+      "title": "Basic Fantasy Role-Playing Game",
+      "tagline": "Rules-light old-school fantasy roleplaying: four classes, four races, spells, monsters and treasure, complete in one book",
+      "oracles": 0,
+      "pages": 79
+    },
+    {
+      "slug": "brp",
+      "title": "Basic Roleplaying",
+      "tagline": "The percentile-skill engine behind Call of Cthulhu, RuneQuest, and Pendragon",
+      "oracles": 0,
+      "pages": 8
+    },
+    {
+      "slug": "d100-fantasy",
+      "title": "D100 Fantasy System Resource Document",
+      "tagline": "A complete percentile fantasy ruleset: roll under your skill on a D100, with three magic systems, social and physical combat, and a bestiary",
+      "oracles": 0,
+      "pages": 71
+    },
+    {
+      "slug": "dnd-5e",
+      "title": "Dungeons & Dragons 5th Edition SRD",
+      "tagline": "The open core rules for the world's most popular roleplaying game",
+      "oracles": 0,
+      "pages": 50
+    },
+    {
+      "slug": "fate-accelerated",
+      "title": "Fate Accelerated",
+      "tagline": "Fate in a few pages: six approaches instead of skills, aspects, stunts and fate points",
+      "oracles": 0,
+      "pages": 12
+    },
+    {
+      "slug": "fate-condensed",
+      "title": "Fate Condensed",
+      "tagline": "The whole Fate system in a compact book: aspects, skills, stunts, fate points and the four actions",
+      "oracles": 0,
+      "pages": 10
+    },
+    {
+      "slug": "fate-core",
+      "title": "Fate Core",
+      "tagline": "A flexible, narrative-first tabletop RPG built on aspects, fate points, and the four actions",
+      "oracles": 0,
+      "pages": 13
+    },
+    {
+      "slug": "gumshoe",
+      "title": "GUMSHOE SRD",
+      "tagline": "Investigative roleplaying in which the clues are never left to a roll",
+      "oracles": 0,
+      "pages": 21
+    }
+  ]
+}

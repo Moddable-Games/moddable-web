@@ -258,6 +258,72 @@ def engine_family_cards(section, families):
     return cards
 
 
+RULES_HUB_URL = 'https://rules.moddable.games/{slug}/'
+
+def refresh_rpg_hubs():
+    """Cache the rules catalogue's RPG hubs for the oracles page.
+
+    Titles and taglines are the catalogue's own, so hub names (and what
+    they leave out for trademark reasons) always match the rules site.
+    Written to data/rpg-hubs.json so offline builds still render it.
+    """
+    cache_path = os.path.join(DATA_DIR, 'rpg-hubs.json')
+    try:
+        catalogue = fetch_json(RULES_CATALOGUE_URL)
+    except Exception as e:
+        print(f'  RPG hubs fetch skipped ({e}) — using existing rpg-hubs.json')
+        return
+
+    hubs = []
+    for game in catalogue.get('games', []):
+        if game.get('type') != 'rpg' or not game.get('slug'):
+            continue
+        hubs.append({
+            'slug': game['slug'],
+            'title': game.get('title', game['slug']),
+            'tagline': game.get('tagline', ''),
+            'oracles': game.get('oracleCount') or 0,
+            'pages': len(game.get('pages') or []),
+        })
+    if not hubs:
+        print('  RPG hubs fetch returned no hubs — using existing rpg-hubs.json')
+        return
+    # Hubs with oracle tables first (most tables first), then by title
+    hubs.sort(key=lambda h: (-h['oracles'], h['title'].lower()))
+
+    cache = {'generated': catalogue.get('generated', ''), 'hubs': hubs}
+    existing = load_json(cache_path) if os.path.exists(cache_path) else None
+    if existing != cache:
+        write_file(cache_path, json.dumps(cache, indent=2, ensure_ascii=False) + '\n')
+        print(f'  Refreshed rpg-hubs.json ({len(hubs)} hubs)')
+    else:
+        print('  RPG hubs already up to date')
+
+
+def rpg_hub_cards(section, hubs):
+    """Turn cached RPG hubs into destination cards linking to each rules hub.
+
+    A hub with oracle tables shows its table count; one without shows its
+    page count. Labels and the accent rotation come from the section's data.
+    """
+    accents = section.get('accents') or ['blue']
+    cards = []
+    for i, hub in enumerate(hubs):
+        if hub['oracles']:
+            count, one, many = hub['oracles'], section.get('oracle_label_one', ''), section.get('oracle_label', '')
+        else:
+            count, one, many = hub['pages'], section.get('page_label_one', ''), section.get('page_label', '')
+        cards.append({
+            'title': hub['title'],
+            'body': hub['tagline'],
+            'href': RULES_HUB_URL.format(slug=hub['slug']),
+            'stat': f'{count} {one if count == 1 else many}',
+            'accent': accents[i % len(accents)],
+            'external': True,
+        })
+    return cards
+
+
 def substitute_counts(obj, counts):
     """Recursively replace {{counts.X}} placeholders in string values."""
     if isinstance(obj, str):
@@ -758,6 +824,7 @@ def build_site():
 
     refresh_counts()
     refresh_engine_families()
+    refresh_rpg_hubs()
 
     def build(template_name, context, output_path):
         build_page(template_name, context, output_path, base)
@@ -775,6 +842,12 @@ def build_site():
     for section in data.get('engine', {}).get('sections', []):
         if section.get('source') == 'engine-families':
             section['items'] = engine_family_cards(section, engine_families)
+
+    rpg_hubs = data.get('rpg-hubs', {}).get('hubs', [])
+    for tool_page in data.get('tools-pages', {}).values():
+        for section in tool_page.get('sections', []):
+            if section.get('source') == 'rpg-hubs':
+                section['items'] = rpg_hub_cards(section, rpg_hubs)
 
     nav_raw = data.get('nav', {})
     nav_raw = mark_footer_external(nav_raw)

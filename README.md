@@ -170,6 +170,8 @@ The goal is to move from client-rendered to server-built while changing as littl
 #### 2026-12-18
 - Rebuilt against the latest engine, rules and tools: 18 RPG systems, 58 rulebook games, 745 oracle tables, and four new engine families on the developers page (Italian 40-card, French 32-card, Russian 36-card and Tarot 78-card games)
 - Oracles page counts only the RPG systems that have oracle tables (9 of 18), read from the stats feed as `oracle_systems`, instead of a hand-kept list of ten
+- Oracles page: a card for each of the 18 RPG hubs under the widget, built from the rules catalogue (cached in `data/rpg-hubs.json`), showing oracle tables or rules pages and linking to the hub, then a call to the engine's Generate page for characters, hex maps and tables
+- Tools hub: the Oracles card reads its system and entity counts from the stats feed instead of "10 systems, 3000+ entities"
 - Developers pages: Code Mode scripts need a free account, which an MCP client can sign into at `/mcp/account`; the "no rate limits" claim is gone
 
 #### 2026-12-15
