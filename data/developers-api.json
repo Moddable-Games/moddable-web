@@ -112,7 +112,7 @@
         },
         {
           "title": "Code Mode",
-          "body": "Two tools that take a script: search the tool catalogue, or chain tool calls in an isolated sandbox and get back only the answer.",
+          "body": "Two tools that take a script: search the tool catalogue, or chain tool calls in an isolated sandbox and get back only the answer. Running a script needs a free account.",
           "href": "https://tools.moddable.games/#codemode",
           "stat": "{{counts.tools_codemode}} tools",
           "accent": "blue",

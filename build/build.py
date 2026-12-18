@@ -94,6 +94,7 @@ def refresh_counts():
         'rules_families': rules_games.get('total'),
         'rpg_systems': rules_data.get('rpgSystems'),
         'oracle_tables': rules_data.get('oracleTables'),
+        'oracle_systems': rules_data.get('oracleSystems'),
         'entities': rules_data.get('entities'),
         'tool_count': tools.get('tools'),
         'tool_namespaces': len(namespaces) or None,

@@ -133,7 +133,7 @@
   },
   "tools-oracles": {
     "title": "Oracles",
-    "description": "Oracle tables, scene generation and encounter building for {{counts.rpg_systems}} tabletop RPG systems.",
+    "description": "{{counts.oracle_tables}} oracle tables for {{counts.oracle_systems}} tabletop RPG systems, with scene generation and encounter building.",
     "url": "https://moddable.games/tools/oracles/",
     "image": "https://moddable.games/img/og/tools-oracles.png"
   },

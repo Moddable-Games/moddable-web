@@ -43,7 +43,7 @@
       "style": "dark",
       "cta_eyebrow": "GET STARTED",
       "cta_heading": "From zero to calling tools in 30 seconds",
-      "cta_body": "Connect your MCP client to tools.moddable.games and start making calls. No API key, no signup, no rate limits during beta.",
+      "cta_body": "Connect your MCP client to tools.moddable.games and start making calls with no key and no signup. Running Code Mode scripts needs a free account, which your client can sign you into at /mcp/account.",
       "buttons": [
         { "label": "Tools API", "href": "/developers/api/", "style": "blue" },
         { "label": "Live Server", "href": "https://tools.moddable.games/", "style": "outline-dark", "external": true },
