@@ -167,6 +167,10 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-12-18
+- Rebuilt against the latest engine, rules and tools: 18 RPG systems, 58 rulebook games, 745 oracle tables, and four new engine families on the developers page (Italian 40-card, French 32-card, Russian 36-card and Tarot 78-card games)
+- Oracles page description takes its RPG system count from the stats feed instead of a hand-kept list of ten
+
 #### 2026-12-15
 - No inline styles: the colours, gradients and background images the templates take from the data now leave the build as classes named from a hash of their declarations, written once into `css/generated-styles.css` (106 rules) and loaded on every page; computed styles were checked identical on all 56 pages. The news results bar uses `hidden` instead of a style toggle
 - Footer: ForgeHorde in the Developers column, matching the top nav

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-17",
   "families": [
     {
       "slug": "chess",
@@ -14,15 +14,15 @@
       "variants": 24
     },
     {
-      "slug": "draughts",
-      "title": "Draughts",
-      "tagline": "The world's oldest family of capture games",
-      "variants": 20
-    },
-    {
       "slug": "standard-52",
       "title": "Standard 52-Card Deck",
       "tagline": "Every game a standard deck of cards can play",
+      "variants": 23
+    },
+    {
+      "slug": "draughts",
+      "title": "Draughts",
+      "tagline": "The world's oldest family of capture games",
       "variants": 20
     },
     {
@@ -140,6 +140,12 @@
       "variants": 2
     },
     {
+      "slug": "italian-40",
+      "title": "Italian 40-Card Games",
+      "tagline": "Fishing and trick-taking games for the 40-card Italian pack",
+      "variants": 2
+    },
+    {
       "slug": "agon",
       "title": "Agon",
       "tagline": "Guide your Queen to the centre of a 91-hex board",
@@ -164,6 +170,12 @@
       "variants": 1
     },
     {
+      "slug": "french-32",
+      "title": "French 32-Card Games",
+      "tagline": "Games for the 32-card piquet pack, seven to ace",
+      "variants": 1
+    },
+    {
       "slug": "nyout",
       "title": "Nyout (유놓이 / Yut Nori)",
       "tagline": "Korean stick-throwing race across a circular track",
@@ -176,6 +188,12 @@
       "variants": 1
     },
     {
+      "slug": "russian-36",
+      "title": "Russian 36-Card Games",
+      "tagline": "Games for the 36-card pack, six to ace",
+      "variants": 1
+    },
+    {
       "slug": "senet",
       "title": "Senet",
       "tagline": "Ancient Egyptian race game (c. 3500 BCE), reconstructed from archaeological evidence",
@@ -185,6 +203,12 @@
       "slug": "surakarta",
       "title": "Surakarta",
       "tagline": "The loop-capture game of Java: capture through the corner arcs",
+      "variants": 1
+    },
+    {
+      "slug": "tarot-78",
+      "title": "Tarot 78-Card Games",
+      "tagline": "Trick-taking games for the 78-card tarot pack",
       "variants": 1
     }
   ]

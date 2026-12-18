@@ -133,7 +133,7 @@
   },
   "tools-oracles": {
     "title": "Oracles",
-    "description": "RPG oracle tools for 10 systems: Starforged, Ironsworn, Maze Rats, Cairn, D&D 5e, Pathfinder, Dungeon World, Knave, BRP, Fate Core.",
+    "description": "Oracle tables, scene generation and encounter building for {{counts.rpg_systems}} tabletop RPG systems.",
     "url": "https://moddable.games/tools/oracles/",
     "image": "https://moddable.games/img/og/tools-oracles.png"
   },
