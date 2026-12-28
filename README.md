@@ -167,6 +167,9 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-12-28
+- Rebuilt against the latest engine, rules and tools: the Oracles page gains cards for three new RPG hubs (Masks: A New Generation, the Black Flag Reference Document and the System Reference Document 5.2.1), and every count fed by the stats API is current
+
 #### 2026-12-18
 - Rebuilt against the latest engine, rules and tools: 18 RPG systems, 58 rulebook games, 745 oracle tables, and four new engine families on the developers page (Italian 40-card, French 32-card, Russian 36-card and Tarot 78-card games)
 - Oracles page counts only the RPG systems that have oracle tables (9 of 18), read from the stats feed as `oracle_systems`, instead of a hand-kept list of ten

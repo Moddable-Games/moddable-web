@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-28",
   "families": [
     {
       "slug": "chess",
       "title": "Chess",
       "tagline": "Every chess variant, one engine",
-      "variants": 150
+      "variants": 152
     },
     {
       "slug": "shogi",
@@ -32,6 +32,12 @@
       "variants": 12
     },
     {
+      "slug": "morris",
+      "title": "Nine Men's Morris",
+      "tagline": "The ancient mill game, played on stone, cloth, and wood across five continents",
+      "variants": 9
+    },
+    {
       "slug": "xiangqi",
       "title": "Xiangqi",
       "tagline": "Ancient Chinese chess: cannon fire, palace tactics, and the river divide",
@@ -54,12 +60,6 @@
       "title": "Mancala",
       "tagline": "The world's most-played family of count-and-capture games",
       "variants": 8
-    },
-    {
-      "slug": "morris",
-      "title": "Nine Men's Morris",
-      "tagline": "The ancient mill game, played on stone, cloth, and wood across five continents",
-      "variants": 7
     },
     {
       "slug": "mahjong",
@@ -110,6 +110,12 @@
       "variants": 4
     },
     {
+      "slug": "asalto",
+      "title": "Asalto",
+      "tagline": "Officers defend a fortress against a siege of soldiers",
+      "variants": 3
+    },
+    {
       "slug": "pachisi",
       "title": "Pachisi",
       "tagline": "The ancient Indian race game behind Ludo, Sorry!, and Trouble",
@@ -122,10 +128,10 @@
       "variants": 3
     },
     {
-      "slug": "asalto",
-      "title": "Asalto",
-      "tagline": "Officers defend a fortress against a siege of soldiers",
-      "variants": 2
+      "slug": "square-grid",
+      "title": "Square Grid & Counters",
+      "tagline": "Games for a board of squares, any size, and a handful of counters",
+      "variants": 3
     },
     {
       "slug": "bavarian-32",
@@ -143,6 +149,12 @@
       "slug": "italian-40",
       "title": "Italian 40-Card Games",
       "tagline": "Fishing and trick-taking games for the 40-card Italian pack",
+      "variants": 2
+    },
+    {
+      "slug": "tarot-78",
+      "title": "Tarot 78-Card Games",
+      "tagline": "Trick-taking games for the 78-card tarot pack",
       "variants": 2
     },
     {
@@ -203,12 +215,6 @@
       "slug": "surakarta",
       "title": "Surakarta",
       "tagline": "The loop-capture game of Java: capture through the corner arcs",
-      "variants": 1
-    },
-    {
-      "slug": "tarot-78",
-      "title": "Tarot 78-Card Games",
-      "tagline": "Trick-taking games for the 78-card tarot pack",
       "variants": 1
     }
   ]
