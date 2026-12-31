@@ -67,6 +67,7 @@
       "children": [
         { "label": "Team", "href": "/team/" },
         { "label": "Roadmap", "href": "/about/roadmap/" },
+        { "label": "Plans", "href": "/plans/" },
         { "label": "Community", "href": "/community/" },
         { "label": "Press", "href": "/press/" }
       ]
@@ -131,6 +132,7 @@
         { "label": "News", "href": "/news/" },
         { "label": "About", "href": "/about/" },
         { "label": "Roadmap", "href": "/about/roadmap/" },
+        { "label": "Free to play", "href": "/plans/" },
         { "label": "Team", "href": "/team/" },
         { "label": "Press", "href": "/press/" },
         { "label": "Subscribe", "href": "/subscribe/" }

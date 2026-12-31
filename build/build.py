@@ -1629,6 +1629,7 @@ def generate_search_index(mods, games, tools_pages, details_raw, news_items):
         ('ForgeHorde', 'Open-source studio for pictures, audio and video, made with open models on your own machine', '/forgehorde/'),
         ('Play', 'Play every Moddable engine game in your browser: chess variants, draughts, go, shogi, mancala, backgammon and more', '/play/'),
         ('Community', 'Join the Discord — designers, playtesters, rule-tinkerers', '/community/'),
+        ('Plans', 'What stays free, and the Supporter and Creator plans', '/plans/'),
         ('Subscribe', 'Crowdfunding updates, playtest invites, game launches', '/subscribe/'),
         ('Submit a Mod', 'Share your homebrew with the community', '/submit/'),
         ('News', 'Essays, announcements, and build logs', '/news/'),
@@ -1679,6 +1680,7 @@ def generate_discovery_files(data, news_items, mods, team_members, tools_pages, 
     # Static pages
     urls.append(('https://moddable.games/about/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/about/roadmap/', 'monthly', '0.6'))
+    urls.append(('https://moddable.games/plans/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/community/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/team/', 'monthly', '0.6'))
     urls.append(('https://moddable.games/press/', 'monthly', '0.6'))
@@ -1802,10 +1804,11 @@ These JSON files contain structured data about all our content:
 - [Homepage](https://moddable.games/): Overview and featured content
 - [Mods Library](https://moddable.games/mods/): Filterable collection of all mods
 - [Games](https://moddable.games/games/): Original games catalogue
-- [Engines](https://moddable.games/engines/): Shared engine SDKs
+- [Engine](https://moddable.games/developers/engine/): Shared engine SDK
 - [Tools](https://moddable.games/tools/): Interactive game tools (dice, drafters, trackers)
 - [News](https://moddable.games/news/): Articles on game design and modding philosophy
 - [About](https://moddable.games/about/): Mission and approach
+- [Plans](https://moddable.games/plans/): What stays free, and the paid Supporter and Creator plans
 - [Community](https://moddable.games/community/): Discord and engagement
 
 ## AI Tool Access (MCP)

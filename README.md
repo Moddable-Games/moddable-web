@@ -168,8 +168,9 @@ The goal is to move from client-rendered to server-built while changing as littl
 ## Changelog
 
 #### 2026-12-31
-- Plans page at `/plans/` (with `/pricing/` redirecting): a large Free block, then Supporter and Creator side by side, promises, questions and a call to play. Prices, limits and perks come from the tools plans feed at build time (cached in `data/plans-api.json`); a perk that isn't live yet is listed as coming, never as included. Unlisted for now
+- Plans page at `/plans/` (with `/pricing/` redirecting): a large Free block, then Supporter and Creator side by side, promises, questions and a call to play. Prices, limits and perks come from the tools plans feed at build time (cached in `data/plans-api.json`); a perk that isn't live yet is listed as coming, never as included
 - Each paid plan has Pay monthly and Pay yearly buttons to the tools account page, which signs people in and takes payment through Revolut. They show only while the plans feed says billing is open, and read "Coming soon" otherwise
+- Plans is linked under About in the menu and as "Free to play" in the footer, and is in the sitemap, search and llms.txt, with its own sharing image priced from the feed
 - Free-plan limits are quotable in any copy as counts, taken from the plans feed
 - Scroll-reveal staggers cards within their own grid instead of across the whole page, so cards far down a long page no longer wait seconds to appear
 - Two-column icon cards (`columns: "2"`)
