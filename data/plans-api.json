@@ -7,7 +7,7 @@
       "limits": {
         "roomsOpen": 3,
         "roomsPerDay": 10,
-        "keyCallsPerDay": 1000
+        "keyCallsPerDay": 2000
       }
     },
     {
@@ -19,9 +19,9 @@
         "year": 36
       },
       "limits": {
-        "roomsOpen": null,
-        "roomsPerDay": null,
-        "keyCallsPerDay": null
+        "roomsOpen": 20,
+        "roomsPerDay": 50,
+        "keyCallsPerDay": 10000
       }
     },
     {
@@ -30,12 +30,12 @@
       "price": {
         "currency": "GBP",
         "month": 9,
-        "year": null
+        "year": 81
       },
       "limits": {
-        "roomsOpen": null,
-        "roomsPerDay": null,
-        "keyCallsPerDay": null
+        "roomsOpen": 100,
+        "roomsPerDay": 200,
+        "keyCallsPerDay": 50000
       }
     }
   ],
@@ -46,29 +46,29 @@
       "live": true
     },
     "history": {
-      "label": "Every finished game kept, with replays and analysis",
+      "label": "Your whole game history, with move-by-move replays",
       "from": "supporter",
-      "live": false
+      "live": true
     },
     "badge": {
-      "label": "Supporter badge beside your name in rooms",
+      "label": "Your plan's badge beside your name in rooms",
       "from": "supporter",
-      "live": false
+      "live": true
     },
     "earlyAccess": {
       "label": "Play new families and variants first",
       "from": "supporter",
-      "live": false
+      "live": true
     },
     "privateVariants": {
       "label": "Save your own variants, with version history",
       "from": "creator",
-      "live": false
+      "live": true
     },
     "playtests": {
-      "label": "Playtest rooms for your private variants",
+      "label": "Playtest rooms for your private variants, with players' notes",
       "from": "creator",
-      "live": false
+      "live": true
     },
     "simulations": {
       "label": "Bot playtesting and balance reports",
@@ -78,11 +78,14 @@
     "whiteLabel": {
       "label": "Embeds in your own look, without the Powered by link",
       "from": "creator",
-      "live": false
+      "live": true
     }
   },
   "notes": {
-    "limits": "A null limit is not decided yet. Limits are counted but not enforced until moddable-tools#51.",
+    "limits": "Every plan's limits are enforced (moddable-tools#51); a null limit would mean none. Tool calls without a key are limited separately, per address (ANON_TOOL_CALLS_DAILY).",
     "order": "Plans are listed lowest first; each includes every perk of the plans before it."
+  },
+  "billing": {
+    "open": true
   }
 }

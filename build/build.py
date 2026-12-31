@@ -225,11 +225,16 @@ def plan_cards(section, feed):
     Each card lists the perks that plan adds. A perk with live: false is never
     shown as available: it goes under the section's "coming" label instead.
     Every plan after the first paid one includes the one before it. Per-plan
-    copy (tagline, button) comes from the section's own data, keyed by id.
+    copy (audience, tagline, accent) comes from the section's own data, keyed
+    by id. While billing is open each card gets a monthly and (if priced) a
+    yearly button to the tools account page; otherwise a "coming soon" note.
     """
     copy = section.get('plan_copy', {})
     plans = feed.get('plans', [])
     perks = feed.get('perks', {})
+    # Buy buttons only while tools says billing is open; a feed without the
+    # flag counts as closed, so a stale cache never offers a dead checkout.
+    billing_open = bool(feed.get('billing', {}).get('open'))
     cards = []
     previous = None
     for plan in plans:
@@ -241,6 +246,18 @@ def plan_cards(section, feed):
         currency = price.get('currency', 'GBP')
         year = price.get('year')
         own = [p for p in perks.values() if p.get('from') == plan_id]
+        accent = copy.get(plan_id, {}).get('accent', 'blue')
+        buttons = []
+        if billing_open:
+            periods = [('month', 'button_month', accent), ('year', 'button_year', 'outline-light')]
+            for period, label_key, style in periods:
+                if price.get(period) is None:
+                    continue
+                buttons.append({
+                    'label': section.get(label_key, ''),
+                    'href': section.get('checkout', '').format(plan=plan_id, period=period),
+                    'style': style,
+                })
         card = {
             'id': plan_id,
             'title': label,
@@ -253,8 +270,9 @@ def plan_cards(section, feed):
             'perks': [{'label': p['label']} for p in own if p.get('live')],
             'coming': [{'label': p['label']} for p in own if not p.get('live')],
             'coming_label': section.get('coming', '').format(plan=label),
-            'button': copy.get(plan_id, {}).get('button', {}),
-            'accent': copy.get(plan_id, {}).get('accent', 'blue'),
+            'buttons': buttons,
+            'soon': '' if buttons else section.get('soon', ''),
+            'accent': accent,
         }
         cards.append(card)
         previous = plan

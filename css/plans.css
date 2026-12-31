@@ -108,10 +108,28 @@
   box-sizing: border-box;
 }
 
-/* Buttons line up at the foot of both cards */
-.plan-card__btn {
+/* Buttons (or the coming-soon note) line up at the foot of both cards */
+.plan-card__btns,
+.plan-card__soon {
   margin-top: auto;
   align-self: flex-start;
+}
+.plan-card__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+p.plan-card__soon {
+  font-family: var(--mg-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mg-mute);
+  margin-bottom: 0;
+  padding: 12px 20px;
+  border: 1px dashed var(--mg-mute);
+  border-radius: 9999px;
 }
 .plan-card__perks:last-of-type { margin-bottom: 32px; }
 
@@ -122,5 +140,7 @@
   .plan-card { text-align: center; padding: 28px 24px; }
   .plan-card__price { justify-content: center; }
   .plan-card__perks { display: inline-block; text-align: left; }
-  .plan-card__btn { align-self: center; }
+  .plan-card__btns,
+  .plan-card__soon { align-self: center; }
+  .plan-card__btns { justify-content: center; }
 }

@@ -42,7 +42,13 @@
       {{#each coming}}<li class="plan-card__perk">{{label}}</li>{{/each}}
     </ul>
     {{/if}}
-    <a href="{{button.href}}" class="mg-btn mg-btn--{{button.style}} plan-card__btn">{{button.label}}</a>
+    {{#if buttons}}
+    <div class="plan-card__btns">
+      {{#each buttons}}<a href="{{href}}" class="mg-btn mg-btn--{{style}} plan-card__btn" target="_blank" rel="noopener">{{label}}</a>{{/each}}
+    </div>
+    {{else}}
+    <p class="plan-card__soon">{{soon}}</p>
+    {{/if}}
   </div>
   {{/each}}
 </div>
