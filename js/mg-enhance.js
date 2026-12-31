@@ -46,8 +46,13 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    els.forEach(function(el, i) {
-      el.style.setProperty('--stagger-index', i);
+    // Stagger counts within each grid, not across the page, so a card far
+    // down a long page appears as soon as it scrolls into view
+    els.forEach(function(el) {
+      var siblings = Array.prototype.filter.call(el.parentElement.children, function(child) {
+        return child.hasAttribute('data-reveal');
+      });
+      el.style.setProperty('--stagger-index', siblings.indexOf(el));
       observer.observe(el);
     });
   }

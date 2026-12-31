@@ -167,7 +167,7 @@
 <section class="{{page_id}}-main mg-section--tight mg-section--light">
   <div class="mg-container">
     {{#each sections}}
-    {{#if eyebrow}}<div class="mg-eyebrow mg-eyebrow--{{eyebrow_color}}">{{eyebrow}}</div>{{/if}}
+    {{#if eyebrow}}<div class="mg-eyebrow mg-eyebrow--{{eyebrow_color}}"{{#if anchor}} id="{{anchor}}"{{/if}}>{{eyebrow}}</div>{{/if}}
     {{#if heading}}<h2 class="mg-heading-lg">{{heading}}</h2>{{/if}}
     {{#if type "text"}}<div>{{{html}}}</div>{{/if}}
     {{#if type "prose"}}<div class="{{page_id}}-prose">{{>_section-prose}}</div>{{/if}}

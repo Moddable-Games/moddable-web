@@ -1,0 +1,120 @@
+/* Plans page: paid plan cards (the Free block and promises use icon cards) */
+
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--mg-hairline-light);
+  border-top: 4px solid var(--mg-hairline-light);
+  border-radius: 16px;
+  padding: 32px;
+}
+.plan-card--blue { border-top-color: var(--mg-blue); }
+.plan-card--red { border-top-color: var(--mg-red); }
+.plan-card--green { border-top-color: var(--mg-green); }
+
+.plan-card__title {
+  font-family: var(--mg-font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--mg-ink);
+  margin: 0 0 8px;
+}
+.plan-card__tagline {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--mg-ink);
+  opacity: 0.7;
+  margin: 0 0 24px;
+}
+
+.plan-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.plan-card__amount {
+  font-family: var(--mg-font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--mg-ink);
+}
+.plan-card__period {
+  font-size: 0.95rem;
+  color: var(--mg-mute);
+}
+.plan-card__alt {
+  font-size: 0.85rem;
+  color: var(--mg-mute);
+  margin: 6px 0 0;
+}
+
+/* Perk lists: CSS circles, centred on the first line's x-height
+   (Barlow at line-height 1.5: x-height midpoint sits 0.84em down the line, measured) */
+.plan-card__perks {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.plan-card__perk {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--mg-ink);
+  margin-bottom: 10px;
+}
+.plan-card__perk::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(0.84em - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mg-green);
+}
+.plan-card__perk--includes { font-weight: 600; }
+
+.plan-card__coming-label {
+  font-family: var(--mg-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mg-mute);
+  margin-top: 24px;
+}
+.plan-card__perks.plan-card__perks--coming { margin-top: 12px; }
+.plan-card__perks--coming .plan-card__perk { color: var(--mg-mute); }
+.plan-card__perks--coming .plan-card__perk::before {
+  background: transparent;
+  border: 1.5px solid var(--mg-mute);
+  box-sizing: border-box;
+}
+
+/* Buttons line up at the foot of both cards */
+.plan-card__btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.plan-card__perks:last-of-type { margin-bottom: 32px; }
+
+.plans-main .community-cta { margin-top: 72px; }
+
+@media (max-width: 768px) {
+  .plan-cards { grid-template-columns: 1fr; }
+  .plan-card { text-align: center; padding: 28px 24px; }
+  .plan-card__price { justify-content: center; }
+  .plan-card__perks { display: inline-block; text-align: left; }
+  .plan-card__btn { align-self: center; }
+}

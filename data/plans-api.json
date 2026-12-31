@@ -1,0 +1,88 @@
+{
+  "plans": [
+    {
+      "id": "free",
+      "label": "Free",
+      "price": null,
+      "limits": {
+        "roomsOpen": 3,
+        "roomsPerDay": 10,
+        "keyCallsPerDay": 1000
+      }
+    },
+    {
+      "id": "supporter",
+      "label": "Supporter",
+      "price": {
+        "currency": "GBP",
+        "month": 4,
+        "year": 36
+      },
+      "limits": {
+        "roomsOpen": null,
+        "roomsPerDay": null,
+        "keyCallsPerDay": null
+      }
+    },
+    {
+      "id": "creator",
+      "label": "Creator",
+      "price": {
+        "currency": "GBP",
+        "month": 9,
+        "year": null
+      },
+      "limits": {
+        "roomsOpen": null,
+        "roomsPerDay": null,
+        "keyCallsPerDay": null
+      }
+    }
+  ],
+  "perks": {
+    "pieceSets": {
+      "label": "Choose the pieces every player in your room sees",
+      "from": "supporter",
+      "live": true
+    },
+    "history": {
+      "label": "Every finished game kept, with replays and analysis",
+      "from": "supporter",
+      "live": false
+    },
+    "badge": {
+      "label": "Supporter badge beside your name in rooms",
+      "from": "supporter",
+      "live": false
+    },
+    "earlyAccess": {
+      "label": "Play new families and variants first",
+      "from": "supporter",
+      "live": false
+    },
+    "privateVariants": {
+      "label": "Save your own variants, with version history",
+      "from": "creator",
+      "live": false
+    },
+    "playtests": {
+      "label": "Playtest rooms for your private variants",
+      "from": "creator",
+      "live": false
+    },
+    "simulations": {
+      "label": "Bot playtesting and balance reports",
+      "from": "creator",
+      "live": false
+    },
+    "whiteLabel": {
+      "label": "Embeds in your own look, without the Powered by link",
+      "from": "creator",
+      "live": false
+    }
+  },
+  "notes": {
+    "limits": "A null limit is not decided yet. Limits are counted but not enforced until moddable-tools#51.",
+    "order": "Plans are listed lowest first; each includes every perk of the plans before it."
+  }
+}

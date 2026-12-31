@@ -21,6 +21,32 @@
   {{/each}}
 </div>
 {{/if}}
+{{#if card_style "plans"}}
+<div class="plan-cards" data-stagger>
+  {{#each items}}
+  <div class="plan-card plan-card--{{accent}}" id="plan-{{id}}" data-reveal="up">
+    <h3 class="plan-card__title">{{title}}</h3>
+    <p class="plan-card__tagline">{{tagline}}</p>
+    <div class="plan-card__price">
+      <span class="plan-card__amount">{{price}}</span>
+      <span class="plan-card__period">{{period}}</span>
+    </div>
+    {{#if price_alt}}<p class="plan-card__alt">{{price_alt}}</p>{{/if}}
+    <ul class="plan-card__perks">
+      {{#if includes}}<li class="plan-card__perk plan-card__perk--includes">{{includes}}</li>{{/if}}
+      {{#each perks}}<li class="plan-card__perk">{{label}}</li>{{/each}}
+    </ul>
+    {{#if coming}}
+    <div class="plan-card__coming-label">{{coming_label}}</div>
+    <ul class="plan-card__perks plan-card__perks--coming">
+      {{#each coming}}<li class="plan-card__perk">{{label}}</li>{{/each}}
+    </ul>
+    {{/if}}
+    <a href="{{button.href}}" class="mg-btn mg-btn--{{button.style}} plan-card__btn">{{button.label}}</a>
+  </div>
+  {{/each}}
+</div>
+{{/if}}
 {{#unless card_style}}
 <div class="dev-grid" data-stagger>
   {{#each items}}

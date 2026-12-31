@@ -167,6 +167,12 @@ The goal is to move from client-rendered to server-built while changing as littl
 
 ## Changelog
 
+#### 2026-12-31
+- Plans page at `/plans/` (with `/pricing/` redirecting): a large Free block, then Supporter and Creator side by side, promises, questions and a call to play. Prices, limits and perks come from the tools plans feed at build time (cached in `data/plans-api.json`); a perk that isn't live yet is listed as coming, never as included. Unlisted until checkout exists, with the paid buttons pointing at the newsletter
+- Free-plan limits are quotable in any copy as counts, taken from the plans feed
+- Scroll-reveal staggers cards within their own grid instead of across the whole page, so cards far down a long page no longer wait seconds to appear
+- Two-column icon cards (`columns: "2"`)
+
 #### 2026-12-28
 - Rebuilt against the latest engine, rules and tools: the Oracles page gains cards for three new RPG hubs (Masks: A New Generation, the Black Flag Reference Document and the System Reference Document 5.2.1), and every count fed by the stats API is current
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "hubs": [
     {
       "slug": "starforged",
@@ -90,7 +90,7 @@
       "title": "Black Flag Reference Document",
       "tagline": "Kobold Press's open fantasy rules: sixteen classes, lineages and heritages, spells, magic items and monsters",
       "oracles": 0,
-      "pages": 70
+      "pages": 71
     },
     {
       "slug": "d100-fantasy",
@@ -125,14 +125,14 @@
       "title": "GUMSHOE SRD",
       "tagline": "Investigative roleplaying in which the clues are never left to a roll",
       "oracles": 0,
-      "pages": 21
+      "pages": 22
     },
     {
       "slug": "masks",
       "title": "Masks: A New Generation",
       "tagline": "Young superheroes finding out who they are, while everyone tells them who to be",
       "oracles": 0,
-      "pages": 32
+      "pages": 33
     },
     {
       "slug": "dnd-5e",
@@ -146,7 +146,7 @@
       "title": "System Reference Document 5.2.1",
       "tagline": "The 2024 open fantasy rules, fifth edition compatible: twelve classes, species, backgrounds, feats, spells, magic items and monsters",
       "oracles": 0,
-      "pages": 64
+      "pages": 65
     }
   ]
 }

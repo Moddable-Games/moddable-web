@@ -29,6 +29,12 @@
     "nav_active": "About",
     "css_files": ["subscribe"]
   },
+  "plans": {
+    "template": "page",
+    "output": "plans/index.html",
+    "nav_active": "About",
+    "css_files": ["cards", "community", "plans"]
+  },
   "submit": {
     "template": "page",
     "output": "submit/index.html",

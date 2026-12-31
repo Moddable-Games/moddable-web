@@ -1,0 +1,134 @@
+{
+  "has_sidebar": false,
+  "sections": [
+    {
+      "type": "cards",
+      "card_style": "icon",
+      "anchor": "free",
+      "eyebrow": "FREE, FOREVER",
+      "eyebrow_color": "green",
+      "heading": "Everything you need to play, learn and build",
+      "items": [
+        {
+          "stat": "Play",
+          "title": "{{counts.engine_variants}} games, no account",
+          "body": "Every game and variant across {{counts.engine_families}} families plays online in your browser, against a friend or the computer. Plus {{counts.chess_puzzles}} chess puzzles.",
+          "accent": "green"
+        },
+        {
+          "stat": "Play",
+          "title": "A free account for rooms",
+          "body": "Play the same game across devices, share seat links and play on a clock. Up to {{counts.plans_free_rooms_open}} rooms open at once and {{counts.plans_free_rooms_per_day}} new rooms a day.",
+          "accent": "green"
+        },
+        {
+          "stat": "Learn",
+          "title": "{{counts.games_count}} open rulebooks",
+          "body": "Readable online and as PDF, with rules search from anywhere on the site.",
+          "accent": "blue"
+        },
+        {
+          "stat": "Learn",
+          "title": "{{counts.oracle_tables}} oracle tables",
+          "body": "Scene, encounter and oracle tables for {{counts.oracle_systems}} tabletop RPG systems, and {{counts.rpg_systems}} RPG rulebooks to read.",
+          "accent": "blue"
+        },
+        {
+          "stat": "Table tools",
+          "title": "Dice, decks and game night",
+          "body": "Dice, card decks, timers, seating, scores and initiative, plus hex map generators. Fan tools for Twilight Imperium, Talisman and Nukes stay free whatever happens.",
+          "accent": "amber"
+        },
+        {
+          "stat": "Create",
+          "title": "Variants and mods as data",
+          "body": "Write variants and mods as data files, no code, and submit them to the library. Creators keep their rights, with no non-commercial restriction.",
+          "accent": "red"
+        },
+        {
+          "stat": "Build",
+          "title": "The engine, MIT licensed",
+          "body": "{{counts.engine_pieces}} piece sets and {{counts.engine_tiles}} hex tiles. Embed any game on your own site, with a Powered by Moddable link.",
+          "accent": "purple"
+        },
+        {
+          "stat": "Build",
+          "title": "{{counts.tool_count}} agent tools",
+          "body": "Over MCP and REST. Most need no key; a free key gives {{counts.plans_free_key_calls_per_day}} calls a day for those that do.",
+          "accent": "purple"
+        },
+        {
+          "stat": "Build",
+          "title": "ForgeHorde",
+          "body": "An open-source studio of open models, MIT licensed, running on your own machine.",
+          "accent": "purple"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "card_style": "plans",
+      "source": "plans-api",
+      "eyebrow": "PAID PLANS",
+      "eyebrow_color": "blue",
+      "heading": "Back the project, or make games with it",
+      "price_month": "a month",
+      "price_year": "or {price} a year",
+      "includes": "Everything in {plan}",
+      "coming": "Coming to {plan}",
+      "plan_copy": {
+        "supporter": {
+          "tagline": "For players who back the project. Nicer play and visible support, never strength in play.",
+          "accent": "blue",
+          "button": { "label": "Choose Supporter", "href": "/subscribe/", "style": "blue" }
+        },
+        "creator": {
+          "tagline": "For people who make games. The engine's Create features come to the tools and rooms.",
+          "accent": "red",
+          "button": { "label": "Choose Creator", "href": "/subscribe/", "style": "red" }
+        }
+      }
+    },
+    {
+      "type": "cards",
+      "card_style": "icon",
+      "columns": "4",
+      "eyebrow": "PROMISES",
+      "eyebrow_color": "green",
+      "heading": "What a plan will never do",
+      "items": [
+        { "title": "Free stays free", "body": "The rulebooks, the engine and every game playable today stay free. Paid plans add and never take away.", "accent": "green" },
+        { "title": "No pay-to-win", "body": "Paid plans buy convenience, looks, tools and reach, never strength in play.", "accent": "blue" },
+        { "title": "Fan tools stay unpaid", "body": "Tools for games we don't own stay free and out of paid plans unless licensed.", "accent": "amber" },
+        { "title": "Creators keep their rights", "body": "What you make stays yours, with no non-commercial restriction on mods in the library.", "accent": "red" }
+      ]
+    },
+    {
+      "type": "cards",
+      "card_style": "icon",
+      "columns": "2",
+      "eyebrow": "QUESTIONS",
+      "eyebrow_color": "blue",
+      "heading": "Before you choose",
+      "items": [
+        { "title": "Do I need an account to play?", "body": "No. An account only adds rooms you can pick up on any device.", "accent": "blue" },
+        { "title": "What happens to my games if I stop paying?", "body": "They stay playable. Only the paid extras pause.", "accent": "blue" },
+        { "title": "Can I use the engine commercially?", "body": "Yes. It is MIT licensed.", "accent": "blue" },
+        { "title": "Is ForgeHorde part of a plan?", "body": "No. It is free and open source, and runs on your own machine.", "accent": "blue" },
+        { "title": "How do I pay?", "body": "By card or Revolut Pay, charged in GBP. Prices include VAT where it applies.", "accent": "blue" },
+        { "title": "Who sells the plans?", "body": "Moddable Ltd, directly. You can change or cancel a plan from your account at any time.", "accent": "blue" }
+      ]
+    },
+    {
+      "type": "cta",
+      "cta_eyebrow": "START FREE",
+      "cta_eyebrow_color": "glow",
+      "cta_heading": "Pick a game and play",
+      "cta_body": "No account, no card. Come back for a plan when you want more.",
+      "buttons": [
+        { "label": "Start playing", "href": "/play/", "style": "primary" },
+        { "label": "Read the rulebooks", "href": "https://rules.moddable.games/", "style": "outline-dark", "external": true }
+      ]
+    }
+  ]
+}
