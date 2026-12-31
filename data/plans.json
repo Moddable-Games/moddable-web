@@ -78,12 +78,14 @@
       "coming": "Coming to {plan}",
       "plan_copy": {
         "supporter": {
-          "tagline": "For players who back the project. Nicer play and visible support, never strength in play.",
+          "audience": "For players who back the project",
+          "tagline": "Nicer play and visible support, never strength in play.",
           "accent": "blue",
           "button": { "label": "Choose Supporter", "href": "/subscribe/", "style": "blue" }
         },
         "creator": {
-          "tagline": "For people who make games. The engine's Create features come to the tools and rooms.",
+          "audience": "For people who make games",
+          "tagline": "The engine's Create features, in the tools and rooms.",
           "accent": "red",
           "button": { "label": "Choose Creator", "href": "/subscribe/", "style": "red" }
         }

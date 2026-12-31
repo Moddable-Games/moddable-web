@@ -244,6 +244,7 @@ def plan_cards(section, feed):
         card = {
             'id': plan_id,
             'title': label,
+            'audience': copy.get(plan_id, {}).get('audience', ''),
             'tagline': copy.get(plan_id, {}).get('tagline', ''),
             'price': format_price(price['month'], currency) if price.get('month') is not None else '',
             'period': section.get('price_month', ''),
