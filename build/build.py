@@ -132,11 +132,151 @@ def refresh_counts():
 
 
 def load_counts():
-    """Load counts.json — single source of truth for all dynamic numbers."""
+    """Load counts.json — single source of truth for all dynamic numbers.
+
+    Plan limits from the cached plans feed join them as plans_<plan>_<limit>
+    (e.g. {{counts.plans_free_rooms_open}}), so copy can quote them.
+    """
     path = os.path.join(DATA_DIR, 'counts.json')
-    if os.path.exists(path):
-        return load_json(path)
-    return {}
+    counts = load_json(path) if os.path.exists(path) else {}
+    counts.update(plan_limit_counts())
+    return counts
+
+
+# ─── Redirects ─────────────────────────────────────────────────────────────
+
+# Paths that answer with a meta-refresh to their new home (output → target)
+REDIRECTS = {
+    'pricing/index.html': '/plans/',
+}
+
+def write_redirect(output, target):
+    """Write a meta-refresh page at output pointing to target."""
+    html = (
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        f'<meta http-equiv="refresh" content="0;url={target}">\n'
+        f'<link rel="canonical" href="https://moddable.games{target}">\n'
+        '<title>Redirecting…</title>\n</head>\n<body>\n'
+        f'<p><a href="{target}">{target}</a></p>\n</body>\n</html>'
+    )
+    write_file(os.path.join(ROOT, output), html)
+    print(f'  Redirect: {output} → {target}')
+
+
+# ─── Plans (prices, limits and perks from tools.moddable.games) ────────────
+
+PLANS_URL = 'https://tools.moddable.games/api/plans'
+CURRENCY_SYMBOLS = {'GBP': '£', 'EUR': '€', 'USD': '$'}
+
+def refresh_plans():
+    """Cache the tools plans feed in data/plans-api.json.
+
+    Tools is the only place that says what each plan costs and includes;
+    this site keeps the latest copy so offline builds still render.
+    """
+    cache_path = os.path.join(DATA_DIR, 'plans-api.json')
+    try:
+        feed = fetch_json(PLANS_URL)
+    except Exception as e:
+        print(f'  Plans fetch skipped ({e}) — using existing plans-api.json')
+        return
+    if not feed.get('plans'):
+        print('  Plans fetch returned no plans — using existing plans-api.json')
+        return
+    existing = load_json(cache_path) if os.path.exists(cache_path) else None
+    if existing != feed:
+        write_file(cache_path, json.dumps(feed, indent=2, ensure_ascii=False) + '\n')
+        print(f'  Refreshed plans-api.json ({len(feed["plans"])} plans)')
+    else:
+        print('  Plans already up to date')
+
+
+def load_plans_feed():
+    path = os.path.join(DATA_DIR, 'plans-api.json')
+    return load_json(path) if os.path.exists(path) else {}
+
+
+def camel_to_snake(name):
+    return re.sub(r'(?<!^)(?=[A-Z])', '_', name).lower()
+
+
+def plan_limit_counts():
+    """Decided plan limits as counts, formatted with thousands separators.
+
+    A null limit is not decided yet, so it gets no count at all: copy that
+    quotes it then fails the unresolved-count warning instead of guessing.
+    """
+    counts = {}
+    for plan in load_plans_feed().get('plans', []):
+        for key, value in (plan.get('limits') or {}).items():
+            if value is not None:
+                counts[f'plans_{plan["id"]}_{camel_to_snake(key)}'] = f'{value:,}'
+    return counts
+
+
+def format_price(amount, currency):
+    symbol = CURRENCY_SYMBOLS.get(currency, currency + ' ')
+    return f'{symbol}{amount:g}'
+
+
+def plan_cards(section, feed):
+    """Turn the plans feed into one card per paid plan.
+
+    Each card lists the perks that plan adds. A perk with live: false is never
+    shown as available: it goes under the section's "coming" label instead.
+    Every plan after the first paid one includes the one before it. Per-plan
+    copy (audience, tagline, accent) comes from the section's own data, keyed
+    by id. While billing is open each card gets a monthly and (if priced) a
+    yearly button to the tools account page; otherwise a "coming soon" note.
+    """
+    copy = section.get('plan_copy', {})
+    plans = feed.get('plans', [])
+    perks = feed.get('perks', {})
+    # Buy buttons only while tools says billing is open; a feed without the
+    # flag counts as closed, so a stale cache never offers a dead checkout.
+    billing_open = bool(feed.get('billing', {}).get('open'))
+    cards = []
+    previous = None
+    for plan in plans:
+        price = plan.get('price')
+        if not price:
+            continue
+        plan_id = plan['id']
+        label = plan.get('label', plan_id)
+        currency = price.get('currency', 'GBP')
+        year = price.get('year')
+        own = [p for p in perks.values() if p.get('from') == plan_id]
+        accent = copy.get(plan_id, {}).get('accent', 'blue')
+        buttons = []
+        if billing_open:
+            periods = [('month', 'button_month', accent), ('year', 'button_year', 'outline-light')]
+            for period, label_key, style in periods:
+                if price.get(period) is None:
+                    continue
+                buttons.append({
+                    'label': section.get(label_key, ''),
+                    'href': section.get('checkout', '').format(plan=plan_id, period=period),
+                    'style': style,
+                })
+        card = {
+            'id': plan_id,
+            'title': label,
+            'audience': copy.get(plan_id, {}).get('audience', ''),
+            'tagline': copy.get(plan_id, {}).get('tagline', ''),
+            'price': format_price(price['month'], currency) if price.get('month') is not None else '',
+            'period': section.get('price_month', ''),
+            'price_alt': section.get('price_year', '').format(price=format_price(year, currency)) if year is not None else '',
+            'includes': section.get('includes', '').format(plan=previous['label']) if previous else '',
+            'perks': [{'label': p['label']} for p in own if p.get('live')],
+            'coming': [{'label': p['label']} for p in own if not p.get('live')],
+            'coming_label': section.get('coming', '').format(plan=label),
+            'buttons': buttons,
+            'soon': '' if buttons else section.get('soon', ''),
+            'accent': accent,
+        }
+        cards.append(card)
+        previous = plan
+    return cards
 
 
 BOT_GROUP_ACCENTS = {
@@ -825,6 +965,7 @@ def build_site():
     refresh_counts()
     refresh_engine_families()
     refresh_rpg_hubs()
+    refresh_plans()
 
     def build(template_name, context, output_path):
         build_page(template_name, context, output_path, base)
@@ -842,6 +983,11 @@ def build_site():
     for section in data.get('engine', {}).get('sections', []):
         if section.get('source') == 'engine-families':
             section['items'] = engine_family_cards(section, engine_families)
+
+    plans_feed = data.get('plans-api', {})
+    for section in data.get('plans', {}).get('sections', []):
+        if section.get('source') == 'plans-api':
+            section['items'] = plan_cards(section, plans_feed)
 
     rpg_hubs = data.get('rpg-hubs', {}).get('hubs', [])
     for tool_page in data.get('tools-pages', {}).values():
@@ -884,6 +1030,9 @@ def build_site():
         template = page_data.get('template', 'page')
         output = page_data.get('output', page_id + '/index.html')
         build(template, ctx, output)
+
+    for output, target in REDIRECTS.items():
+        write_redirect(output, target)
 
     # ─── Tier 2: Index pages ───────────────────────────────────────────
     CATEGORY_COLORS = {
@@ -1230,13 +1379,8 @@ def build_site():
             build('detail', ctx, output_path)
         elif key in ENGINE_KEYS:
             # Write redirect pages for deprecated engine detail pages
-            redirect_html = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="refresh" content="0;url=/developers/engine/">\n<link rel="canonical" href="https://moddable.games/developers/engine/">\n<title>Redirecting…</title>\n</head>\n<body>\n<p>This page has moved to <a href="/developers/engine/">/developers/engine/</a>.</p>\n</body>\n</html>'
             for redirect_slug in [slug] + LEGACY_ENGINE_SLUGS.get(key, []):
-                redir_path = os.path.join(ROOT, f'engines/{redirect_slug}/index.html')
-                os.makedirs(os.path.dirname(redir_path), exist_ok=True)
-                with open(redir_path, 'w') as f:
-                    f.write(redirect_html)
-                print(f'  Redirect: engines/{redirect_slug}/index.html → /developers/engine/')
+                write_redirect(f'engines/{redirect_slug}/index.html', '/developers/engine/')
         elif slug in MOD_SLUGS:
             ctx, output_path = prepare_detail_context(key, detail_data, 'mod', 'Mods')
             build('detail', ctx, output_path)
@@ -1485,6 +1629,7 @@ def generate_search_index(mods, games, tools_pages, details_raw, news_items):
         ('ForgeHorde', 'Open-source studio for pictures, audio and video, made with open models on your own machine', '/forgehorde/'),
         ('Play', 'Play every Moddable engine game in your browser: chess variants, draughts, go, shogi, mancala, backgammon and more', '/play/'),
         ('Community', 'Join the Discord — designers, playtesters, rule-tinkerers', '/community/'),
+        ('Plans', 'What stays free, and the Supporter and Creator plans', '/plans/'),
         ('Subscribe', 'Crowdfunding updates, playtest invites, game launches', '/subscribe/'),
         ('Submit a Mod', 'Share your homebrew with the community', '/submit/'),
         ('News', 'Essays, announcements, and build logs', '/news/'),
@@ -1535,6 +1680,7 @@ def generate_discovery_files(data, news_items, mods, team_members, tools_pages, 
     # Static pages
     urls.append(('https://moddable.games/about/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/about/roadmap/', 'monthly', '0.6'))
+    urls.append(('https://moddable.games/plans/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/community/', 'monthly', '0.7'))
     urls.append(('https://moddable.games/team/', 'monthly', '0.6'))
     urls.append(('https://moddable.games/press/', 'monthly', '0.6'))
@@ -1658,10 +1804,11 @@ These JSON files contain structured data about all our content:
 - [Homepage](https://moddable.games/): Overview and featured content
 - [Mods Library](https://moddable.games/mods/): Filterable collection of all mods
 - [Games](https://moddable.games/games/): Original games catalogue
-- [Engines](https://moddable.games/engines/): Shared engine SDKs
+- [Engine](https://moddable.games/developers/engine/): Shared engine SDK
 - [Tools](https://moddable.games/tools/): Interactive game tools (dice, drafters, trackers)
 - [News](https://moddable.games/news/): Articles on game design and modding philosophy
 - [About](https://moddable.games/about/): Mission and approach
+- [Plans](https://moddable.games/plans/): What stays free, and the paid Supporter and Creator plans
 - [Community](https://moddable.games/community/): Discord and engagement
 
 ## AI Tool Access (MCP)

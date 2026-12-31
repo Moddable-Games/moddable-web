@@ -285,6 +285,51 @@ def gen_subscribe():
     save(img, 'img/og/subscribe.png')
 
 
+def gen_plans():
+    """Two plan cards on the right, priced from the cached tools plans feed."""
+    img = base_image(accent_color=ABOUT)
+    feed = json.load(open('data/plans-api.json'))
+    copy = {}
+    for s in json.load(open('data/plans.json')).get('sections', []):
+        if s.get('source') == 'plans-api':
+            copy = s
+    symbols = {'GBP': '\u00a3', 'USD': '$', 'EUR': '\u20ac'}
+    accents = {'blue': ABOUT, 'red': MODS}
+    paid = [pl for pl in feed.get('plans', []) if pl.get('price')]
+    # Cards go on their own layer so translucent fills blend instead of replacing
+    layer = Image.new('RGBA', (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    cw, ch, gap = 176, 236, 24
+    x0 = WIDTH - 80 - (len(paid) * cw + (len(paid) - 1) * gap)
+    y0 = (HEIGHT - ch) // 2 - 12
+    for i, pl in enumerate(paid):
+        accent = accents.get(copy.get('plan_copy', {}).get(pl['id'], {}).get('accent'), ABOUT)
+        x = x0 + i * (cw + gap)
+        y = y0 + i * 24
+        draw.rounded_rectangle([x, y, x + cw, y + ch], radius=14,
+                               fill=(255, 255, 255, 12), outline=(*accent, 160), width=2)
+        draw.text((x + 22, y + 28), pl.get('label', ''), fill=(255, 255, 255, 235), font=load_font(22, True))
+        price = pl['price']
+        amount = f"{symbols.get(price.get('currency'), '')}{price.get('month')}"
+        draw.text((x + 22, y + 68), amount, fill=(*accent, 255), font=load_font(52, True))
+        draw.text((x + 22, y + 132), copy.get('price_month', ''), fill=(180, 185, 200, 255), font=load_font(15))
+        for j in range(3):
+            ly = y + 170 + j * 18
+            draw.ellipse([x + 22, ly, x + 28, ly + 6], fill=(*TOOLS, 230))
+            draw.line([(x + 38, ly + 3), (x + cw - 28 - j * 20, ly + 3)], fill=(255, 255, 255, 55), width=2)
+    img = Image.alpha_composite(img, layer)
+    draw = ImageDraw.Draw(img)
+    h = heroes.get('plans', {})
+    lines = [strip_html(part).strip() for part in h.get('title', '').split('<br>')]
+    draw.text((80, 200), h.get('eyebrow', 'PLANS'), fill=(*ABOUT, 255), font=load_font(14, True))
+    for k, line in enumerate(lines):
+        draw.text((80, 228 + k * 58), line, fill=(255, 255, 255, 255), font=load_font(46, True))
+    subtitle = meta.get('plans', {}).get('description', '').split(':')[0]
+    draw.text((80, 228 + len(lines) * 58 + 20), subtitle, fill=(180, 185, 200, 255), font=load_font(20))
+    draw.line([(80, 560), (240, 560)], fill=(*ABOUT, 200), width=4)
+    save(img, 'img/og/plans.png')
+
+
 def gen_team():
     img = base_image()
     # 4 team photos in 2x2 grid — generous spacing
@@ -422,22 +467,18 @@ def gen_developers_examples():
     save(img, 'img/og/developers-examples.png')
 
 
-# Generate all
+# Generate all, or only the pages named on the command line (e.g. `plans`)
+GENERATORS = {
+    'mods': gen_mods, 'engines': gen_engines, 'about': gen_about,
+    'roadmap': gen_roadmap, 'community': gen_community, 'news': gen_news,
+    'games': gen_games, 'press': gen_press, 'submit': gen_submit,
+    'subscribe': gen_subscribe, 'plans': gen_plans, 'team': gen_team,
+    'chess-engine': gen_chess_engine, 'hexmaps-engine': gen_hexmaps_engine,
+    'developers': gen_developers, 'developers-api': gen_developers_api,
+    'developers-examples': gen_developers_examples,
+}
+import sys
 print('Generating remaining OG images...')
-gen_mods()
-gen_engines()
-gen_about()
-gen_roadmap()
-gen_community()
-gen_news()
-gen_games()
-gen_press()
-gen_submit()
-gen_subscribe()
-gen_team()
-gen_chess_engine()
-gen_hexmaps_engine()
-gen_developers()
-gen_developers_api()
-gen_developers_examples()
+for name in (sys.argv[1:] or GENERATORS):
+    GENERATORS[name]()
 print('Done.')

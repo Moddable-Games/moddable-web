@@ -49,8 +49,20 @@
     "tier": 2,
     "hexColor": "blue",
     "eyebrow": "NEWSLETTER",
-    "title": "Stay in the loop.",
+    "title": "Stay in the loop",
     "lede": "Crowdfunding updates, playtest invites, and new game announcements. No spam."
+  },
+  "plans": {
+    "section": "plans",
+    "tier": 2,
+    "hexColor": "green",
+    "eyebrow": "PLANS",
+    "title": "Open to all,<br>kept that way by <em>supporters</em>",
+    "lede": "Every game, rulebook and tool you can use today stays free, with no account. Paid plans add convenience, reach and creator tools on top. They never take anything away.",
+    "buttons": [
+      { "label": "Start playing", "href": "/play/", "style": "primary" },
+      { "label": "See what's free", "href": "#free", "style": "outline-dark" }
+    ]
   },
   "submit": {
     "section": "submit",

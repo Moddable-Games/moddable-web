@@ -1,0 +1,91 @@
+{
+  "plans": [
+    {
+      "id": "free",
+      "label": "Free",
+      "price": null,
+      "limits": {
+        "roomsOpen": 3,
+        "roomsPerDay": 10,
+        "keyCallsPerDay": 2000
+      }
+    },
+    {
+      "id": "supporter",
+      "label": "Supporter",
+      "price": {
+        "currency": "GBP",
+        "month": 4,
+        "year": 36
+      },
+      "limits": {
+        "roomsOpen": 20,
+        "roomsPerDay": 50,
+        "keyCallsPerDay": 10000
+      }
+    },
+    {
+      "id": "creator",
+      "label": "Creator",
+      "price": {
+        "currency": "GBP",
+        "month": 9,
+        "year": 81
+      },
+      "limits": {
+        "roomsOpen": 100,
+        "roomsPerDay": 200,
+        "keyCallsPerDay": 50000
+      }
+    }
+  ],
+  "perks": {
+    "pieceSets": {
+      "label": "Choose the pieces every player in your room sees",
+      "from": "supporter",
+      "live": true
+    },
+    "history": {
+      "label": "Your whole game history, with move-by-move replays",
+      "from": "supporter",
+      "live": true
+    },
+    "badge": {
+      "label": "Your plan's badge beside your name in rooms",
+      "from": "supporter",
+      "live": true
+    },
+    "earlyAccess": {
+      "label": "Play new families and variants first",
+      "from": "supporter",
+      "live": true
+    },
+    "privateVariants": {
+      "label": "Save your own variants, with version history",
+      "from": "creator",
+      "live": true
+    },
+    "playtests": {
+      "label": "Playtest rooms for your private variants, with players' notes",
+      "from": "creator",
+      "live": true
+    },
+    "simulations": {
+      "label": "Bot playtesting and balance reports",
+      "from": "creator",
+      "live": false
+    },
+    "whiteLabel": {
+      "label": "Embeds in your own look, without the Powered by link",
+      "from": "creator",
+      "live": true
+    }
+  },
+  "notes": {
+    "limits": "Every plan's limits are enforced (moddable-tools#51); a null limit would mean none. Tool calls without a key are limited separately, per address (ANON_TOOL_CALLS_DAILY).",
+    "order": "Plans are listed lowest first; each includes every perk of the plans before it."
+  },
+  "billing": {
+    "open": true
+  }
+}
