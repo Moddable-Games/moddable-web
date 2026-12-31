@@ -57,7 +57,7 @@
     "tier": 2,
     "hexColor": "green",
     "eyebrow": "PLANS",
-    "title": "Most of Moddable<br>is <em>free</em>",
+    "title": "Open to all,<br>kept that way by <em>supporters</em>",
     "lede": "Every game, rulebook and tool you can use today stays free, with no account. Paid plans add convenience, reach and creator tools on top. They never take anything away.",
     "buttons": [
       { "label": "Start playing", "href": "/play/", "style": "primary" },
